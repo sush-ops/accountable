@@ -244,14 +244,17 @@ Mutations invalidate the relevant query keys immediately on success. Optimistic 
 
 ### 5.1 Dashboard
 
-**Layout:** full-width, three rows.
+**Design direction:** Mockup 3 (minimal). 200 px sidebar with labelled nav sections; compact KPI strip with month-on-month trend indicators (↑/↓); four rows on the dashboard. See `docs/mockups/mockup-4-chosen.html` for the refined version.
 
-- **Row 1 — KPI strip:** Total open pipeline value, total expected revenue (sum of value × probability for open deals), deals won this month (count), revenue won this month. Each as a stat tile.
+**Layout:** full-width, four rows.
+
+- **Row 1 — KPI strip:** Total open pipeline value, total expected revenue (sum of value × probability for open deals), deals won this month (count), revenue won this month. Each as a stat tile with a month-on-month trend indicator (up/down arrow + delta vs prior month).
 - **Row 2 — Charts (side by side):**
   - *Revenue won by month* — line chart, last 12 months, x = month label, y = USD revenue. Zero months shown as 0, not omitted.
   - *Deals won by month* — bar chart, last 12 months, x = month label, y = count.
-- **Row 3 — Pipeline + Activity:**
-  - *Pipeline funnel/visual* — horizontal bar or funnel showing total value at each open stage (New → Negotiation), colour-coded by stage colour (see §6).
+- **Row 3 — Pipeline funnel (full width):**
+  - A top-down trapezoid funnel, narrowing from New at the top to Negotiation at the bottom. Each stage is one colour-coded trapezoidal band. The funnel uses a fixed visual taper (not proportional to value) so it always reads as a funnel shape; deal count, total value and expected revenue appear as labels inside or beside each band. Stage colours follow §6.2. Won and Lost are not shown (open pipeline only).
+- **Row 4 — Activity + Follow-ups (side by side):**
   - *Recent activity* — scrollable feed, last 20 entries, timestamp + summary.
   - *Follow-ups* — two sub-sections: Overdue (highlighted in Raspberry) and Upcoming (next 14 days). Each item shows the linked record name, description, due date, and a "Mark done" button.
 

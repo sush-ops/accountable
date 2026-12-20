@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Accountable — Mockup 4: Chosen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Instrument Sans',sans-serif;background:#EEF2F3;color:#073B4C;display:flex;min-height:100vh}
+
+/* ── Sidebar ── */
+.sidebar{width:200px;min-height:100vh;background:#fff;border-right:1px solid rgba(7,59,76,.07);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh}
+.logo{padding:24px 20px 20px;border-bottom:1px solid #F0F4F5}
+.logo-mark{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.logo-mark em{color:#06D6A0;font-style:normal}
+.logo-tag{font-family:'Instrument Serif',serif;font-style:italic;font-size:11px;color:#073B4C;opacity:.35;margin-top:3px}
+.nav{padding:14px 0;flex:1;overflow-y:auto}
+.nav-group-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#073B4C;opacity:.3;padding:8px 20px 4px}
+.nav-sep{height:1px;background:#F0F4F5;margin:8px 20px}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;font-size:13px;font-weight:500;color:#073B4C;position:relative;transition:background .12s,color .12s}
+.ni:hover{background:#F7F9FA}
+.ni.active{color:#04A07A;background:linear-gradient(90deg,rgba(6,214,160,.08),transparent);font-weight:600}
+.ni.active::before{content:'';position:absolute;left:0;top:5px;bottom:5px;width:3px;background:#06D6A0;border-radius:0 3px 3px 0}
+.ni svg{width:15px;height:15px;flex-shrink:0;opacity:.45}
+.ni.active svg{opacity:1}
+.sidebar-foot{padding:16px 20px;border-top:1px solid #F0F4F5}
+.sf-ver{font-size:11px;opacity:.3;font-family:'JetBrains Mono',monospace}
+
+/* ── Main ── */
+.main{flex:1;min-width:0}
+.view{display:none}
+.view.active{display:block}
+
+/* ── Page header ── */
+.phead{padding:26px 30px 0;display:flex;align-items:flex-end;justify-content:space-between}
+.phead-left{}
+.phead-title{font-size:23px;font-weight:700;letter-spacing:-.3px}
+.phead-sub{font-size:13px;color:#073B4C;opacity:.38;margin-top:3px}
+.phead-right{display:flex;gap:8px}
+.btn-ghost{background:transparent;border:1px solid rgba(7,59,76,.18);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;color:#073B4C;cursor:pointer;font-family:inherit}
+.btn-primary{background:#06D6A0;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;color:#073B4C;cursor:pointer;font-family:inherit}
+
+/* ── KPI strip ── */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 30px 0}
+.kpi{background:#fff;border-radius:12px;padding:18px 20px 16px;box-shadow:0 1px 4px rgba(7,59,76,.06),0 0 0 1px rgba(7,59,76,.04);position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:12px 0 0 12px}
+.kpi.c1::before{background:#118AB2}
+.kpi.c2::before{background:#06D6A0}
+.kpi.c3::before{background:#06D6A0}
+.kpi.c4::before{background:#FFC145}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.kpi-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.4}
+.kpi-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kpi-icon svg{width:14px;height:14px}
+.kpi-num{font-family:'JetBrains Mono',monospace;font-size:28px;line-height:1;letter-spacing:-.5px}
+.kpi-num.g{color:#04A07A}
+.kpi-hint{font-size:11px;opacity:.35;margin-top:4px}
+.kpi-trend{display:flex;align-items:center;gap:4px;margin-top:7px;font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px;width:fit-content}
+.kpi-trend.up{color:#04A07A;background:rgba(6,214,160,.1)}
+.kpi-trend.dn{color:#EF476F;background:rgba(239,71,111,.08)}
+
+/* ── Charts row (3-col) ── */
+.charts-row{display:grid;grid-template-columns:3fr 2fr 1.4fr;gap:12px;padding:12px 30px 0}
+.card{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 1px 4px rgba(7,59,76,.06),0 0 0 1px rgba(7,59,76,.04)}
+.card-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.card-hd h3{font-size:13px;font-weight:700;letter-spacing:-.1px}
+.card-meta{font-size:11px;opacity:.35}
+.chart-stat{display:flex;align-items:baseline;gap:6px;margin-bottom:10px}
+.chart-stat-val{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:400}
+.chart-stat-val.g{color:#04A07A}
+.chart-stat-label{font-size:11px;opacity:.45}
+
+/* ── Funnel card ── */
+.funnel-card{background:#fff;border-radius:12px;padding:24px 28px 20px;box-shadow:0 1px 4px rgba(7,59,76,.06),0 0 0 1px rgba(7,59,76,.04);margin:12px 30px 0}
+.funnel-card-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.funnel-card-hd h3{font-size:13px;font-weight:700}
+.funnel-card-hd .funnel-total{font-family:'JetBrains Mono',monospace;font-size:12px;opacity:.5}
+.funnel-wrap{display:flex;align-items:stretch;gap:28px}
+.funnel-svg-wrap{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
+.funnel-legend{width:195px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;padding-left:24px;border-left:1px solid #F0F4F5}
+.fl-item{padding:8px 0}
+.fl-stage-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.fl-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.fl-stage-name{font-size:12px;font-weight:700}
+.fl-val{font-family:'JetBrains Mono',monospace;font-size:15px;padding-left:16px}
+.fl-sub{font-size:11px;opacity:.4;padding-left:16px;margin-top:1px}
+.fl-divider{height:1px;background:#F0F4F5;margin:4px 0}
+.fl-total-row{padding-top:8px}
+.fl-total-label{font-size:11px;opacity:.4;margin-bottom:3px}
+.fl-total-num{font-family:'JetBrains Mono',monospace;font-size:17px}
+.fl-total-exp{font-size:11px;margin-top:2px}
+.fl-total-exp strong{color:#04A07A}
+
+/* ── Bottom row ── */
+.bottom-row{display:grid;grid-template-columns:3fr 2fr;gap:12px;padding:12px 30px 28px}
+
+/* Activity */
+.al-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F4F7F8;align-items:flex-start}
+.al-item:last-child{border:none;padding-bottom:0}
+.al-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.al-icon svg{width:13px;height:13px}
+.al-body{flex:1;min-width:0}
+.al-text{font-size:13px;line-height:1.4}
+.al-time{font-size:11px;opacity:.38;margin-top:2px}
+.al-badge{display:inline-flex;align-items:center;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700;margin-right:5px;vertical-align:middle}
+.al-badge.call{background:#E5F3FA;color:#0D6E8E}
+.al-badge.note{background:#EAF9F4;color:#04A07A}
+.al-badge.email{background:#EAF9F4;color:#04A07A}
+.al-badge.stage{background:#FEF7E5;color:#9B6A00}
+
+/* Follow-ups */
+.fu-sec{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.fu-sec.ov{color:#EF476F}
+.fu-sec.up{color:#04A07A;margin-top:14px}
+.fui{padding:9px 11px;border-radius:8px;margin-bottom:6px;font-size:12px;line-height:1.4}
+.fui.ov{background:#FFF0F3;border-left:2px solid #EF476F}
+.fui.up{background:#F0FBF8;border-left:2px solid #06D6A0}
+.fui-name{font-weight:600;margin-bottom:1px}
+.fui-contact{font-size:11px;opacity:.45;margin-bottom:3px}
+.fui-date{font-family:'JetBrains Mono',monospace;font-size:11px}
+.fui-date.ov{color:#EF476F}
+.fui-date.up{color:#04A07A}
+.done-btn{display:inline-block;margin-top:5px;font-size:11px;font-weight:600;color:#04A07A;cursor:pointer;text-decoration:none;border:1px solid rgba(6,214,160,.4);padding:2px 8px;border-radius:5px}
+
+/* ── Pipeline view ── */
+.pb-top{padding:20px 30px 14px;display:flex;justify-content:space-between;align-items:center}
+.pb-title{font-size:23px;font-weight:700;letter-spacing:-.3px}
+.pb-sub{font-size:12px;opacity:.38;margin-top:3px}
+.pb-totals{display:flex;gap:28px}
+.pb-tl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.4;margin-bottom:3px}
+.pb-tv{font-family:'JetBrains Mono',monospace;font-size:19px}
+.pb-tv.g{color:#04A07A}
+.board{display:flex;gap:10px;padding:0 22px 28px;overflow-x:auto;align-items:flex-start}
+.col{width:200px;flex-shrink:0;border-radius:10px;overflow:hidden;box-shadow:0 1px 5px rgba(7,59,76,.1)}
+.col-head{padding:11px 13px;display:flex;justify-content:space-between;align-items:center}
+.col-stage{font-size:12px;font-weight:700;color:#fff}
+.col-cnt{background:rgba(255,255,255,.25);color:#fff;border-radius:9px;padding:1px 7px;font-size:11px;font-weight:700}
+.col-stats{padding:5px 13px;font-size:10.5px;display:flex;justify-content:space-between;background:rgba(0,0,0,.12);color:rgba(255,255,255,.85)}
+.col-stats span{font-family:'JetBrains Mono',monospace}
+.col-cards{background:#F5F8F9;padding:7px;display:flex;flex-direction:column;gap:6px}
+.dc2{background:#fff;border-radius:8px;padding:11px 12px;box-shadow:0 1px 2px rgba(7,59,76,.07);cursor:grab;transition:box-shadow .15s}
+.dc2:hover{box-shadow:0 2px 8px rgba(7,59,76,.12);transform:translateY(-1px)}
+.dc2.late{border-top:2px solid #EF476F}
+.dc2-name{font-size:12px;font-weight:600;margin-bottom:5px}
+.dc2-val{font-family:'JetBrains Mono',monospace;font-size:14px;color:#04A07A;margin-bottom:5px}
+.dc2-meta{display:flex;justify-content:space-between;font-size:10px;opacity:.5}
+.dc2-meta .d{font-family:'JetBrains Mono',monospace}
+.late-tag{display:inline-block;background:#EF476F;color:#fff;border-radius:3px;padding:0 4px;font-size:9px;font-weight:700;margin-left:3px;vertical-align:middle}
+.add-btn{border:1px dashed rgba(7,59,76,.18);border-radius:7px;padding:7px;text-align:center;font-size:11px;opacity:.45;cursor:pointer;transition:opacity .15s}
+.add-btn:hover{opacity:.8}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">Account<em>able</em></div>
+    <div class="logo-tag">Your sales, in one place.</div>
+  </div>
+  <div class="nav">
+    <div class="nav-group-label">Overview</div>
+    <div class="ni active" onclick="show('dashboard',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+    <div class="ni" onclick="show('pipeline',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="4" height="18" rx="1"/><rect x="10" y="3" width="4" height="18" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+      Pipeline
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-group-label">Records</div>
+    <div class="ni">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      Organizations
+    </div>
+    <div class="ni">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Contacts
+    </div>
+    <div class="ni">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+      Deals
+    </div>
+  </div>
+  <div class="sidebar-foot"><div class="sf-ver">v0.1.0 · MVP</div></div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- ════ DASHBOARD ════ -->
+  <div id="dashboard" class="view active">
+
+    <div class="phead">
+      <div class="phead-left">
+        <div class="phead-title">Dashboard</div>
+        <div class="phead-sub">December 2026 · fiscal year view</div>
+      </div>
+      <div class="phead-right">
+        <button class="btn-ghost">Export</button>
+        <button class="btn-primary">+ Add Deal</button>
+      </div>
+    </div>
+
+    <!-- Row 1: KPIs -->
+    <div class="kpi-strip">
+      <div class="kpi c1">
+        <div class="kpi-top">
+          <div class="kpi-label">Open Pipeline</div>
+          <div class="kpi-icon" style="background:#E5F3FA">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#118AB2" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+        </div>
+        <div class="kpi-num">$1.18M</div>
+        <div class="kpi-hint">22 open deals</div>
+        <div class="kpi-trend up">↑ 8% vs last month</div>
+      </div>
+      <div class="kpi c2">
+        <div class="kpi-top">
+          <div class="kpi-label">Expected Revenue</div>
+          <div class="kpi-icon" style="background:#EAF9F4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#04A07A" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+        </div>
+        <div class="kpi-num g">$348k</div>
+        <div class="kpi-hint">weighted probability</div>
+        <div class="kpi-trend up">↑ 12% vs last month</div>
+      </div>
+      <div class="kpi c3">
+        <div class="kpi-top">
+          <div class="kpi-label">Won This Month</div>
+          <div class="kpi-icon" style="background:#EAF9F4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#04A07A" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+        </div>
+        <div class="kpi-num">1</div>
+        <div class="kpi-hint">deal closed</div>
+        <div class="kpi-trend dn">↓ 2 vs October</div>
+      </div>
+      <div class="kpi c4">
+        <div class="kpi-top">
+          <div class="kpi-label">Revenue This Month</div>
+          <div class="kpi-icon" style="background:#FEF7E5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+        </div>
+        <div class="kpi-num">$23k</div>
+        <div class="kpi-hint">USD won</div>
+        <div class="kpi-trend dn">↓ vs $78k Nov</div>
+      </div>
+    </div>
+
+    <!-- Row 2: 3-column charts -->
+    <div class="charts-row">
+
+      <!-- Revenue by month -->
+      <div class="card">
+        <div class="card-hd">
+          <h3>Revenue Won by Month</h3>
+          <span class="card-meta">Last 12 months</span>
+        </div>
+        <canvas id="revChart" width="480" height="130"></canvas>
+      </div>
+
+      <!-- Cumulative revenue growth -->
+      <div class="card">
+        <div class="card-hd">
+          <h3>Revenue Growth</h3>
+          <span class="card-meta">Cumulative YTD</span>
+        </div>
+        <div class="chart-stat">
+          <span class="chart-stat-val g">$739k</span>
+          <span class="chart-stat-label">won in 2026</span>
+        </div>
+        <canvas id="growthChart" width="310" height="100"></canvas>
+      </div>
+
+      <!-- Deals won bar -->
+      <div class="card">
+        <div class="card-hd">
+          <h3>Deals Won</h3>
+          <span class="card-meta">by month</span>
+        </div>
+        <div class="chart-stat">
+          <span class="chart-stat-val">31</span>
+          <span class="chart-stat-label">total this year</span>
+        </div>
+        <canvas id="wonChart" width="210" height="100"></canvas>
+      </div>
+
+    </div>
+
+    <!-- Row 3: Funnel (full width) -->
+    <div class="funnel-card">
+      <div class="funnel-card-hd">
+        <h3>Open Pipeline Funnel</h3>
+        <span class="funnel-total">New → Negotiation &nbsp;·&nbsp; open deals only &nbsp;·&nbsp; $1.18M total</span>
+      </div>
+      <div class="funnel-wrap">
+        <div class="funnel-svg-wrap">
+          <!-- viewBox wider to accommodate right-side annotations inside SVG -->
+          <svg viewBox="0 0 760 300" width="100%" style="max-width:720px" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gNew" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0A5E7A"/>
+                <stop offset="45%" stop-color="#118AB2"/>
+                <stop offset="100%" stop-color="#0A5E7A"/>
+              </linearGradient>
+              <linearGradient id="gQual" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#038060"/>
+                <stop offset="45%" stop-color="#06D6A0"/>
+                <stop offset="100%" stop-color="#038060"/>
+              </linearGradient>
+              <linearGradient id="gProp" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#A87200"/>
+                <stop offset="45%" stop-color="#D4950A"/>
+                <stop offset="100%" stop-color="#A87200"/>
+              </linearGradient>
+              <linearGradient id="gNeg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#A04520"/>
+                <stop offset="45%" stop-color="#D4603A"/>
+                <stop offset="100%" stop-color="#A04520"/>
+              </linearGradient>
+              <filter id="fs" x="-3%" y="-5%" width="106%" height="130%">
+                <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(7,59,76,0.13)"/>
+              </filter>
+            </defs>
+
+            <!-- NEW  top=580 → bot=490 centered at x=345 -->
+            <polygon points="55,0 635,0 612,65 78,65" fill="url(#gNew)" filter="url(#fs)" rx="4"/>
+            <text x="345" y="21" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" font-weight="700" letter-spacing=".08em" fill="rgba(255,255,255,.75)">NEW</text>
+            <text x="345" y="40" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="white" font-weight="400">$234k</text>
+            <text x="345" y="57" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="rgba(255,255,255,.65)">5 deals · Exp $23k</text>
+
+            <!-- connector -->
+            <polygon points="345,68 353,76 337,76" fill="#C8D4D8"/>
+
+            <!-- QUALIFIED  490 → 390 -->
+            <polygon points="78,80 612,80 584,145 106,145" fill="url(#gQual)" filter="url(#fs)"/>
+            <text x="345" y="101" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" font-weight="700" letter-spacing=".08em" fill="rgba(255,255,255,.75)">QUALIFIED</text>
+            <text x="345" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="white">$445k</text>
+            <text x="345" y="137" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="rgba(255,255,255,.7)">8 deals · Exp $111k</text>
+
+            <polygon points="345,148 353,156 337,156" fill="#C8D4D8"/>
+
+            <!-- PROPOSAL  390 → 280 -->
+            <polygon points="106,160 584,160 552,225 138,225" fill="url(#gProp)" filter="url(#fs)"/>
+            <text x="345" y="181" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" font-weight="700" letter-spacing=".08em" fill="rgba(7,59,76,.7)">PROPOSAL</text>
+            <text x="345" y="200" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="#073B4C">$312k</text>
+            <text x="345" y="217" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="rgba(7,59,76,.55)">6 deals · Exp $156k</text>
+
+            <polygon points="345,228 353,236 337,236" fill="#C8D4D8"/>
+
+            <!-- NEGOTIATION  280 → 160 -->
+            <polygon points="138,240 552,240 520,305 170,305" fill="url(#gNeg)" filter="url(#fs)"/>
+            <text x="345" y="261" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" font-weight="700" letter-spacing=".08em" fill="rgba(255,255,255,.75)">NEGOTIATION</text>
+            <text x="345" y="280" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="white">$189k</text>
+            <text x="345" y="297" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="11" fill="rgba(255,255,255,.7)">3 deals · Exp $142k</text>
+
+            <!-- Right annotations: probability at each stage -->
+            <line x1="637" y1="32" x2="666" y2="32" stroke="#C8D4D8" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="670" y="36" font-family="Instrument Sans,sans-serif" font-size="11" fill="rgba(7,59,76,.4)">10%</text>
+
+            <line x1="587" y1="112" x2="666" y2="112" stroke="#C8D4D8" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="670" y="116" font-family="Instrument Sans,sans-serif" font-size="11" fill="rgba(7,59,76,.4)">25%</text>
+
+            <line x1="556" y1="192" x2="666" y2="192" stroke="#C8D4D8" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="670" y="196" font-family="Instrument Sans,sans-serif" font-size="11" fill="rgba(7,59,76,.4)">50%</text>
+
+            <line x1="523" y1="272" x2="666" y2="272" stroke="#C8D4D8" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="670" y="276" font-family="Instrument Sans,sans-serif" font-size="11" fill="rgba(7,59,76,.4)">75%</text>
+          </svg>
+        </div>
+
+        <div class="funnel-legend">
+          <div class="fl-item">
+            <div class="fl-stage-row"><div class="fl-dot" style="background:#118AB2"></div><span class="fl-stage-name">New</span></div>
+            <div class="fl-val">$234,000</div>
+            <div class="fl-sub">5 deals · Exp $23k</div>
+          </div>
+          <div class="fl-item">
+            <div class="fl-stage-row"><div class="fl-dot" style="background:#06D6A0"></div><span class="fl-stage-name">Qualified</span></div>
+            <div class="fl-val">$445,000</div>
+            <div class="fl-sub">8 deals · Exp $111k</div>
+          </div>
+          <div class="fl-item">
+            <div class="fl-stage-row"><div class="fl-dot" style="background:#D4950A"></div><span class="fl-stage-name">Proposal</span></div>
+            <div class="fl-val">$312,000</div>
+            <div class="fl-sub">6 deals · Exp $156k</div>
+          </div>
+          <div class="fl-item">
+            <div class="fl-stage-row"><div class="fl-dot" style="background:#D4603A"></div><span class="fl-stage-name">Negotiation</span></div>
+            <div class="fl-val">$189,000</div>
+            <div class="fl-sub">3 deals · Exp $142k</div>
+          </div>
+          <div class="fl-divider"></div>
+          <div class="fl-total-row">
+            <div class="fl-total-label">Total open pipeline</div>
+            <div class="fl-total-num">$1,180,000</div>
+            <div class="fl-total-exp">Expected revenue: <strong>$432k</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 4: Activity + Follow-ups -->
+    <div class="bottom-row">
+      <div class="card">
+        <div class="card-hd"><h3>Recent Activity</h3><span class="card-meta">last 20 entries</span></div>
+
+        <div class="al-item">
+          <div class="al-icon" style="background:#FEF7E5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+          </div>
+          <div class="al-body">
+            <div class="al-text"><span class="al-badge stage">Stage</span>Moved Proposal → Negotiation — <strong>MediaPulse</strong></div>
+            <div class="al-time">2 hours ago</div>
+          </div>
+        </div>
+
+        <div class="al-item">
+          <div class="al-icon" style="background:#E5F3FA">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#118AB2" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.0 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div class="al-body">
+            <div class="al-text"><span class="al-badge call">Call</span>Discussed pricing with <strong>TechVenture</strong></div>
+            <div class="al-time">5 hours ago</div>
+          </div>
+        </div>
+
+        <div class="al-item">
+          <div class="al-icon" style="background:#EAF9F4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#04A07A" stroke-width="2.2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <div class="al-body">
+            <div class="al-text"><span class="al-badge note">Note</span>Follow-up email sent — <strong>Acme Corp</strong></div>
+            <div class="al-time">Yesterday at 3:14 pm</div>
+          </div>
+        </div>
+
+        <div class="al-item">
+          <div class="al-icon" style="background:#EAF9F4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#04A07A" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="al-body">
+            <div class="al-text"><span class="al-badge email">Email</span>RFP received from <strong>GreenPath LLC</strong></div>
+            <div class="al-time">Yesterday at 11:40 am</div>
+          </div>
+        </div>
+
+        <div class="al-item">
+          <div class="al-icon" style="background:#FEF7E5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+          </div>
+          <div class="al-body">
+            <div class="al-text"><span class="al-badge stage">Stage</span>Moved New → Qualified — <strong>CloudBase</strong></div>
+            <div class="al-time">2 days ago</div>
+          </div>
+        </div>
+
+        <div class="al-item">
+          <div class="al-icon" style="background:#E5F3FA">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#118AB2" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.0 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div class="al-body">
+            <div class="al-text"><span class="al-badge call">Call</span>Intro call with <strong>Nexus Group</strong> — Sarah Lee</div>
+            <div class="al-time">2 days ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><h3>Follow-ups</h3></div>
+        <div class="fu-sec ov">Overdue</div>
+        <div class="fui ov">
+          <div class="fui-name">Call — James at Acme Corp</div>
+          <div class="fui-contact">contact activity</div>
+          <div class="fui-date ov">Dec 15, 2026</div>
+          <span class="done-btn">Mark done</span>
+        </div>
+        <div class="fui ov">
+          <div class="fui-name">Send proposal to MediaPulse</div>
+          <div class="fui-contact">deal activity</div>
+          <div class="fui-date ov">Dec 10, 2026</div>
+          <span class="done-btn">Mark done</span>
+        </div>
+        <div class="fui ov">
+          <div class="fui-name">Follow up — TechVenture deal</div>
+          <div class="fui-contact">deal activity</div>
+          <div class="fui-date ov">Dec 12, 2026</div>
+          <span class="done-btn">Mark done</span>
+        </div>
+        <div class="fu-sec up">Upcoming · next 14 days</div>
+        <div class="fui up">
+          <div class="fui-name">Demo scheduled — CloudBase</div>
+          <div class="fui-contact">deal activity</div>
+          <div class="fui-date up">Dec 22, 2026</div>
+          <span class="done-btn">Mark done</span>
+        </div>
+        <div class="fui up">
+          <div class="fui-name">Contract review — GreenPath LLC</div>
+          <div class="fui-contact">deal activity</div>
+          <div class="fui-date up">Dec 25, 2026</div>
+          <span class="done-btn">Mark done</span>
+        </div>
+        <div class="fui up">
+          <div class="fui-name">Quarterly review — DataFlow Inc</div>
+          <div class="fui-contact">contact activity</div>
+          <div class="fui-date up">Dec 28, 2026</div>
+          <span class="done-btn">Mark done</span>
+        </div>
+      </div>
+    </div>
+  </div><!-- /dashboard -->
+
+  <!-- ════ PIPELINE ════ -->
+  <div id="pipeline" class="view">
+    <div class="pb-top">
+      <div><div class="pb-title">Pipeline</div><div class="pb-sub">22 open deals · drag to move</div></div>
+      <div class="pb-totals">
+        <div><div class="pb-tl">Pipeline Value</div><div class="pb-tv">$1.18M</div></div>
+        <div><div class="pb-tl">Expected Revenue</div><div class="pb-tv g">$348k</div></div>
+      </div>
+    </div>
+    <div class="board">
+      <div class="col">
+        <div class="col-head" style="background:#118AB2"><span class="col-stage">New</span><span class="col-cnt">5</span></div>
+        <div class="col-stats"><span>$234k</span><span>Exp $23k</span></div>
+        <div class="col-cards">
+          <div class="dc2 late"><div class="dc2-name">Vertex Systems<span class="late-tag">Late</span></div><div class="dc2-val">$23,000</div><div class="dc2-meta"><span class="d">Apr 30</span><span>10%</span></div></div>
+          <div class="dc2"><div class="dc2-name">Acme Corp</div><div class="dc2-val">$45,000</div><div class="dc2-meta"><span class="d">May 15</span><span>10%</span></div></div>
+          <div class="dc2"><div class="dc2-name">DataFlow Inc</div><div class="dc2-val">$67,000</div><div class="dc2-meta"><span class="d">Jun 1</span><span>10%</span></div></div>
+          <div class="dc2"><div class="dc2-name">CloudBase</div><div class="dc2-val">$44,000</div><div class="dc2-meta"><span class="d">Jun 20</span><span>10%</span></div></div>
+          <div class="dc2"><div class="dc2-name">GreenPath LLC</div><div class="dc2-val">$55,000</div><div class="dc2-meta"><span class="d">Jul 10</span><span>10%</span></div></div>
+          <div class="add-btn">+ Add deal</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-head" style="background:#04A07A"><span class="col-stage">Qualified</span><span class="col-cnt">8</span></div>
+        <div class="col-stats"><span>$445k</span><span>Exp $111k</span></div>
+        <div class="col-cards">
+          <div class="dc2 late"><div class="dc2-name">MediaPulse<span class="late-tag">Late</span></div><div class="dc2-val">$120,000</div><div class="dc2-meta"><span class="d">May 30</span><span>25%</span></div></div>
+          <div class="dc2"><div class="dc2-name">TechVenture</div><div class="dc2-val">$85,000</div><div class="dc2-meta"><span class="d">Jun 15</span><span>25%</span></div></div>
+          <div class="dc2"><div class="dc2-name">BrightStar Co</div><div class="dc2-val">$67,000</div><div class="dc2-meta"><span class="d">Jun 28</span><span>25%</span></div></div>
+          <div class="dc2"><div class="dc2-name">Nexus Group</div><div class="dc2-val">$92,000</div><div class="dc2-meta"><span class="d">Jul 5</span><span>25%</span></div></div>
+          <div class="add-btn">+ Add deal</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-head" style="background:#B8860B"><span class="col-stage">Proposal</span><span class="col-cnt">6</span></div>
+        <div class="col-stats"><span>$312k</span><span>Exp $156k</span></div>
+        <div class="col-cards">
+          <div class="dc2"><div class="dc2-name">Apex Industries</div><div class="dc2-val">$78,000</div><div class="dc2-meta"><span class="d">Jul 20</span><span>50%</span></div></div>
+          <div class="dc2"><div class="dc2-name">Summit Partners</div><div class="dc2-val">$54,000</div><div class="dc2-meta"><span class="d">Aug 1</span><span>50%</span></div></div>
+          <div class="dc2"><div class="dc2-name">CoreLogic</div><div class="dc2-val">$110,000</div><div class="dc2-meta"><span class="d">Aug 15</span><span>50%</span></div></div>
+          <div class="add-btn">+ Add deal</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-head" style="background:#C0552A"><span class="col-stage">Negotiation</span><span class="col-cnt">3</span></div>
+        <div class="col-stats"><span>$189k</span><span>Exp $142k</span></div>
+        <div class="col-cards">
+          <div class="dc2"><div class="dc2-name">Polaris Systems</div><div class="dc2-val">$95,000</div><div class="dc2-meta"><span class="d">Jan 10</span><span>75%</span></div></div>
+          <div class="dc2"><div class="dc2-name">Vector Analytics</div><div class="dc2-val">$56,000</div><div class="dc2-meta"><span class="d">Jan 20</span><span>75%</span></div></div>
+          <div class="dc2"><div class="dc2-name">Horizon Retail</div><div class="dc2-val">$38,000</div><div class="dc2-meta"><span class="d">Feb 1</span><span>75%</span></div></div>
+          <div class="add-btn">+ Add deal</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-head" style="background:#04A07A"><span class="col-stage">Won</span><span class="col-cnt">3</span></div>
+        <div class="col-stats"><span>$181k</span><span>closed</span></div>
+        <div class="col-cards" style="opacity:.8">
+          <div class="dc2"><div class="dc2-name">Sterling Group</div><div class="dc2-val">$89,000</div><div class="dc2-meta"><span class="d">Nov 28</span><span>100%</span></div></div>
+          <div class="dc2"><div class="dc2-name">Redwood Inc</div><div class="dc2-val">$69,000</div><div class="dc2-meta"><span class="d">Dec 5</span><span>100%</span></div></div>
+          <div class="dc2"><div class="dc2-name">Bluewave Tech</div><div class="dc2-val">$23,000</div><div class="dc2-meta"><span class="d">Dec 15</span><span>100%</span></div></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-head" style="background:#8E9EA4"><span class="col-stage">Lost</span><span class="col-cnt">2</span></div>
+        <div class="col-stats"><span>$125k</span><span>lost</span></div>
+        <div class="col-cards" style="opacity:.5">
+          <div class="dc2"><div class="dc2-name">Optix Corp</div><div class="dc2-val" style="color:#8E9EA4">$75,000</div><div class="dc2-meta"><span class="d">Nov 10</span><span>0%</span></div></div>
+          <div class="dc2"><div class="dc2-name">Delta Solutions</div><div class="dc2-val" style="color:#8E9EA4">$50,000</div><div class="dc2-meta"><span class="d">Nov 20</span><span>0%</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+/* ── Chart helpers ── */
+function grid(ctx,W,H,p,rows){
+  for(let i=0;i<=rows;i++){
+    const y=p.t+(H-p.t-p.b)*i/rows;
+    ctx.strokeStyle='#EEF2F3';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();
+  }
+}
+
+function xLabels(ctx,W,H,p,labels,every){
+  ctx.fillStyle='rgba(7,59,76,.32)';ctx.font='9px Instrument Sans,sans-serif';ctx.textAlign='center';
+  labels.forEach((l,i)=>{
+    if(every&&i%every!==0&&i!==labels.length-1)return;
+    const x=p.l+(i/(labels.length-1))*(W-p.l-p.r);
+    ctx.fillText(l,x,H-2);
+  });
+}
+
+function yLabels(ctx,p,max,rows,fmt){
+  ctx.fillStyle='rgba(7,59,76,.32)';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';
+}
+
+/* ── Revenue by month (line) ── */
+function drawRevLine(){
+  const c=document.getElementById('revChart');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const p={t:10,r:10,b:22,l:46};
+  const cW=W-p.l-p.r,cH=H-p.t-p.b;
+  const data=[45,22,78,55,89,34,67,91,45,112,78,23];
+  const labels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const max=130;
+  ctx.clearRect(0,0,W,H);
+  grid(ctx,W,H,p,4);
+  // y-axis labels
+  for(let i=0;i<=4;i++){
+    const y=p.t+cH*i/4;
+    ctx.fillStyle='rgba(7,59,76,.32)';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';
+    ctx.fillText('$'+(max*(1-i/4))+'k',p.l-4,y+3);
+  }
+  // area
+  ctx.beginPath();
+  data.forEach((v,i)=>{const x=p.l+i/(data.length-1)*cW;const y=p.t+(1-v/max)*cH;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.lineTo(p.l+cW,p.t+cH);ctx.lineTo(p.l,p.t+cH);ctx.closePath();
+  const ag=ctx.createLinearGradient(0,p.t,0,p.t+cH);
+  ag.addColorStop(0,'rgba(6,214,160,.2)');ag.addColorStop(1,'rgba(6,214,160,0)');
+  ctx.fillStyle=ag;ctx.fill();
+  // line
+  ctx.beginPath();ctx.strokeStyle='#06D6A0';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.lineCap='round';
+  data.forEach((v,i)=>{const x=p.l+i/(data.length-1)*cW;const y=p.t+(1-v/max)*cH;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.stroke();
+  // dots
+  data.forEach((v,i)=>{
+    const x=p.l+i/(data.length-1)*cW,y=p.t+(1-v/max)*cH;
+    ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fillStyle='#06D6A0';ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,1.5,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  });
+  xLabels(ctx,W,H,p,labels,2);
+}
+
+/* ── Cumulative revenue growth ── */
+function drawGrowth(){
+  const c=document.getElementById('growthChart');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const p={t:8,r:10,b:20,l:38};
+  const cW=W-p.l-p.r,cH=H-p.t-p.b;
+  const monthly=[45,22,78,55,89,34,67,91,45,112,78,23];
+  const data=monthly.reduce((acc,v,i)=>{acc.push((acc[i-1]||0)+v);return acc;},[]);
+  const labels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const max=800;
+  ctx.clearRect(0,0,W,H);
+  // subtle grid
+  for(let i=0;i<=2;i++){
+    const y=p.t+cH*i/2;
+    ctx.strokeStyle='#EEF2F3';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();
+    ctx.fillStyle='rgba(7,59,76,.3)';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';
+    ctx.fillText('$'+(max*(1-i/2)/1000).toFixed(0)+'k',p.l-3,y+3);
+  }
+  // gradient area — richer than the monthly chart
+  ctx.beginPath();
+  data.forEach((v,i)=>{const x=p.l+i/(data.length-1)*cW;const y=p.t+(1-v/max)*cH;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.lineTo(p.l+cW,p.t+cH);ctx.lineTo(p.l,p.t+cH);ctx.closePath();
+  const ag=ctx.createLinearGradient(0,p.t,0,p.t+cH);
+  ag.addColorStop(0,'rgba(6,214,160,.35)');ag.addColorStop(0.6,'rgba(6,214,160,.1)');ag.addColorStop(1,'rgba(6,214,160,0)');
+  ctx.fillStyle=ag;ctx.fill();
+  // line — thicker, brighter
+  ctx.beginPath();ctx.strokeStyle='#06D6A0';ctx.lineWidth=3;ctx.lineJoin='round';ctx.lineCap='round';
+  data.forEach((v,i)=>{const x=p.l+i/(data.length-1)*cW;const y=p.t+(1-v/max)*cH;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.stroke();
+  // end dot + annotation
+  const ex=p.l+cW,ey=p.t+(1-data[data.length-1]/max)*cH;
+  ctx.beginPath();ctx.arc(ex,ey,5,0,Math.PI*2);ctx.fillStyle='#06D6A0';ctx.fill();
+  ctx.beginPath();ctx.arc(ex,ey,2.5,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  // "2026" label on x-axis end
+  xLabels(ctx,W,H,p,labels,3);
+}
+
+/* ── Deals won bar ── */
+function drawWon(){
+  const c=document.getElementById('wonChart');if(!c)return;
+  const ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const p={t:8,r:8,b:20,l:16};
+  const cW=W-p.l-p.r,cH=H-p.t-p.b;
+  const data=[2,1,3,2,4,1,3,4,2,5,3,1];
+  const labels=['J','F','M','A','M','J','J','A','S','O','N','D'];
+  const max=6;
+  const bW=cW/data.length*.65,sp=cW/data.length;
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<=2;i++){const y=p.t+cH*i/2;ctx.strokeStyle='#EEF2F3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();}
+  data.forEach((v,i)=>{
+    const x=p.l+i*sp+(sp-bW)/2,bH=(v/max)*cH,y=p.t+cH-bH;
+    ctx.fillStyle=i===data.length-1?'#06D6A0':'#118AB2';ctx.globalAlpha=i===data.length-1?1:.6;
+    ctx.beginPath();const r=2;
+    ctx.moveTo(x+r,y);ctx.lineTo(x+bW-r,y);ctx.quadraticCurveTo(x+bW,y,x+bW,y+r);
+    ctx.lineTo(x+bW,y+bH);ctx.lineTo(x,y+bH);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
+    ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(7,59,76,.32)';ctx.font='9px Instrument Sans,sans-serif';ctx.textAlign='center';
+    ctx.fillText(labels[i],x+bW/2,H-2);
+  });
+}
+
+drawRevLine();
+drawGrowth();
+drawWon();
+</script>
+</body>
+</html>

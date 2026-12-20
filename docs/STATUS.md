@@ -3,7 +3,13 @@
 ## Done
 
 - `docs/intent.md` — product intent agreed
-- `docs/spec.md` — MVP requirements and design spec written
+- `docs/spec.md` — MVP requirements and design spec written; updated to reflect chosen design direction
+- `docs/mockups/` — three design explorations produced; **mockup-4-chosen** selected
+  - Minimal 200 px sidebar, four-row dashboard layout
+  - Top-down trapezoid funnel (New → Negotiation, open deals only)
+  - Three-chart row: Revenue by Month · Revenue Growth (cumulative YTD) · Deals Won
+  - KPI tiles with coloured left-edge accents and trend indicators
+  - Activity feed with type badges; follow-up items with "Mark done"
 
 ## Next
 
