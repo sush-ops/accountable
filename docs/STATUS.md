@@ -11,15 +11,69 @@
   - KPI tiles with coloured left-edge accents and trend indicators
   - Activity feed with type badges; follow-up items with "Mark done"
 
+### Phase 1 — Skeleton and three commands ✅
+- Python project with uv_build, FastAPI, `GET /api/meta` with 6 stages + probabilities
+- Vite + React + TypeScript frontend, all libraries installed
+- Root `package.json` with workspace + all scripts (`dev`, `dev:api`, `dev:web`, `seed`, `test`, `test:backend`, `test:frontend`, `test:e2e`)
+- `playwright.config.ts`: Chrome channel, 2 test-server pairs, fixed `ACCOUNTABLE_NOW`
+- Smoke tests passing: pytest (meta has 6 stages), Vitest (shell renders), Playwright (loads "Accountable")
+
+### Phase 2 — Database, tables, and business areas ✅
+- All 5 SQLAlchemy Core tables in `backend/app/tables.py`
+- Backend unit tests: `test_stages.py` (12 tests), `test_periods.py` (10 tests)
+- Integration tests: organizations, contacts, deals, pipeline, activities, dashboard (37 tests)
+- 59 backend tests total, all passing
+
+### Phase 3 — Sample data ✅
+- `backend/app/seed/generate.py`: 11 orgs, 28 contacts, 32 deals, 90 activities
+- `backend/app/seed/__main__.py`: `npm run seed` wipes and reloads
+- `test_seed.py`: 8 awkward dates, all stage/status checks pass
+
+### Phase 4 — Frontend shell ✅
+- Fontsource local fonts: Instrument Sans, Instrument Serif, JetBrains Mono
+- `tokens.css`, `global.css` with full design token set
+- `Shell.tsx`: 84px Midnight rail with 5 nav icons + Sea Green active state
+- `lib/api.ts`, `lib/format.ts`, `lib/search.ts`, `lib/meta.ts`, `lib/mutations.ts`
+- Shared components: `PageHeader`, `Panel`, `Dialog`, `Button`, `Field`, `SegmentedControl`, `Skeleton`, `EmptyState`, `DataTable`, `ConfirmDelete`, `RecordHeader`
+- `features/deals/stages.ts` mirror of backend stage logic
+- 25 frontend tests passing
+
+### Phase 5 — Tables and forms ✅
+- `features/organizations/`: `OrganizationsPage`, `OrganizationPage`, `OrganizationForm`, `api.ts`, `types.ts`
+- `features/contacts/`: `ContactsPage`, `ContactPage`, `ContactForm`, `StatusPill`, `api.ts`, `types.ts` — includes status filter SegmentedControl
+- `features/deals/`: `DealsPage`, `DealPage`, `DealForm`, `StagePill`, `LateBadge`, `api.ts`, `types.ts` — late row tint
+- `App.tsx` wired with lazy-loaded routes for all pages
+- Component tests: `DataTable.test.tsx` (6), `ConfirmDelete.test.tsx` (5), `ContactForm.test.tsx` (5), `DealForm.test.tsx` (5)
+- 46 frontend tests total, all passing
+
 ## Next
 
-- Scaffold backend: FastAPI project structure, SQLAlchemy models, seed data
-- Scaffold frontend: Vite + React + TypeScript, routing, design system tokens
-- Implement CRUD endpoints and matching frontend pages
-- Implement Pipeline board with drag-and-drop
-- Implement Dashboard with charts
-- End-to-end tests
+- Phase 6: Pipeline board with dnd-kit drag-and-drop
+- Phase 7: Record pages and timelines (OrganizationPage, ContactPage, DealPage with Timeline, LogActivity, StageBar)
+- Phase 8: Dashboard (Greeting, KPI strip, charts, SVG funnel, follow-ups panel)
+- Phase 9: End-to-end checks, `app.spec.ts`, STATUS.md update
 
 ## How to run
 
-Not yet runnable — project not started.
+**One-time setup:**
+```
+# Install Node.js 20+
+# Install uv: https://docs.astral.sh/uv/getting-started/installation/
+npm install
+```
+
+**Development:**
+```
+npm run dev          # starts API (port 8000) + web (port 5173) together
+npm run seed         # wipe and reload sample data
+```
+
+**Tests:**
+```
+npm test             # backend + frontend + e2e in sequence
+npm run test:backend
+npm run test:frontend
+npm run test:e2e
+```
+
+**URL:** http://localhost:5173
