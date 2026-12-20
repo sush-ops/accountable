@@ -7,6 +7,20 @@ The frontend gets its data from the backend's JSON API. The backend keeps the da
 
 Prefer popular, well-supported libraries to custom code, such as for the data tables, the charts and the drag-and-drop pipeline. Don't hand-roll what a mature library does well.
 
+The chosen frontend libraries are:
+
+| Purpose | Library |
+|---------|---------|
+| Routing | React Router DOM v6 |
+| Server state / data fetching | TanStack Query (React Query) v5 |
+| Data tables | TanStack Table v8 |
+| Charts | Recharts |
+| Drag-and-drop (Pipeline) | @dnd-kit/core + @dnd-kit/sortable |
+| Forms | React Hook Form |
+| HTTP client | Axios |
+| Date utilities | date-fns |
+| Icons | Lucide React |
+
 For now it runs locally. Later, Supabase will provide sign-in and the database, and the app will be deployed to Render.
 
 Commands are npm scripts in a `package.json` at the repo root, with `frontend/` as an npm workspace, so they work the same on Mac, Linux and Windows:
