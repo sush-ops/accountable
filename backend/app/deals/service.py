@@ -66,7 +66,7 @@ def get_deal(conn: Connection, deal_id: int) -> dict:
         entry["at"] = entry["changed_at"]
         timeline.append(entry)
 
-    timeline.sort(key=lambda e: (str(e["at"]), -e["id"]), reverse=True)
+    timeline.sort(key=lambda e: (str(e["at"]), e["id"]), reverse=True)
     deal["timeline"] = timeline
     return deal
 
@@ -110,12 +110,8 @@ def update_deal(conn: Connection, deal_id: int, data: DealUpdate) -> dict:
     new_stage = data.stage
 
     if new_stage != old["stage"]:
-        # Stage change: use default probability unless explicitly overridden in this request
-        if prob is not None and prob != default_probability(new_stage):
-            overridden = True
-        else:
-            prob = default_probability(new_stage)
-            overridden = False
+        prob = default_probability(new_stage)
+        overridden = False
         _insert_stage_change(conn, deal_id, old["stage"], new_stage)
     else:
         if prob is not None and prob != old["probability"]:

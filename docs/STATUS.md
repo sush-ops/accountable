@@ -46,6 +46,14 @@
 - Component tests: `DataTable.test.tsx` (6), `ConfirmDelete.test.tsx` (5), `ContactForm.test.tsx` (5), `DealForm.test.tsx` (5)
 - 46 frontend tests total, all passing
 
+## Fixes
+
+### Code review — Dec 2026
+Two bugs found during pre-merge review and fixed:
+
+- **Timeline tie-breaking reversed** (`backend/app/deals/service.py`, `backend/app/dashboard/service.py`): sort key `(at, -id)` with `reverse=True` broke ties by id ASC instead of id DESC. Fixed to `(at, id)` with `reverse=True`.
+- **`probability_overridden` set on stage change** (`backend/app/deals/service.py`): `update_deal()` could set `probability_overridden=True` when the stage changed, contradicting the spec rule that the flag is always cleared on stage change. Fixed to always use default probability and clear the flag when the stage changes.
+
 ## Next
 
 - Phase 6: Pipeline board with dnd-kit drag-and-drop

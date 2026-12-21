@@ -66,6 +66,46 @@ def test_timeline_merge_sorted_newest_first(client):
     assert times == sorted(times, reverse=True)
 
 
+def test_deal_timeline_tie_breaking_id_desc(client):
+    """Deal timeline entries with the same occurred_at are ordered by id DESC."""
+    deal = client.post("/api/deals", json={"name": "TieAct", "value": 1000, "stage": "new"}).json()
+    did = deal["id"]
+
+    t = "2026-03-15T09:00:00"
+    a1 = client.post(f"/api/deals/{did}/activities", json={
+        "type": "note", "description": "earlier id", "occurred_at": t,
+    }).json()
+    a2 = client.post(f"/api/deals/{did}/activities", json={
+        "type": "email", "description": "later id", "occurred_at": t,
+    }).json()
+    assert a2["id"] > a1["id"]
+
+    timeline = client.get(f"/api/deals/{did}").json()["timeline"]
+    ties = [e for e in timeline if e["kind"] == "activity" and e["at"] == t]
+    assert len(ties) == 2
+    assert ties[0]["id"] > ties[1]["id"]
+
+
+def test_contact_timeline_tie_breaking_id_desc(client):
+    """Contact timeline entries with the same occurred_at are ordered by id DESC."""
+    contact = client.post("/api/contacts", json={"name": "TieCon", "status": "lead"}).json()
+    cid = contact["id"]
+
+    t = "2026-03-15T09:00:00"
+    a1 = client.post(f"/api/contacts/{cid}/activities", json={
+        "type": "note", "description": "earlier id", "occurred_at": t,
+    }).json()
+    a2 = client.post(f"/api/contacts/{cid}/activities", json={
+        "type": "call", "description": "later id", "occurred_at": t,
+    }).json()
+    assert a2["id"] > a1["id"]
+
+    timeline = client.get(f"/api/contacts/{cid}").json()["timeline"]
+    ties = [e for e in timeline if e["occurred_at"] == t]
+    assert len(ties) == 2
+    assert ties[0]["id"] > ties[1]["id"]
+
+
 def test_follow_up_done_requires_date(client):
     contact = client.post("/api/contacts", json={"name": "FUTest", "status": "lead"}).json()
     cid = contact["id"]

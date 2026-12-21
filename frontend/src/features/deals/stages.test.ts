@@ -44,4 +44,34 @@ describe('totalExpectedRevenue', () => {
     ])
     expect(result).toBe(1000)
   })
+
+  it('returns 0 for an empty list', () => {
+    expect(totalExpectedRevenue([])).toBe(0)
+  })
+
+  it('rounds the total once, not each deal individually', () => {
+    // 3 deals × $1 × 50%: individually each rounds to 1, sum = 3
+    // but raw sum = 150, (150+50)//100 = 2  ← correct half-up on the total
+    const result = totalExpectedRevenue([
+      { value: 1, probability: 50 },
+      { value: 1, probability: 50 },
+      { value: 1, probability: 50 },
+    ])
+    expect(result).toBe(2)
+  })
+})
+
+describe('expectedRevenue edge cases', () => {
+  it('half-up: .5 rounds up', () => {
+    // value=1, prob=50 → raw=50, (50+50)/100=1.0 → floor=1
+    expect(expectedRevenue(1, 50)).toBe(1)
+  })
+
+  it('handles zero probability', () => {
+    expect(expectedRevenue(100000, 0)).toBe(0)
+  })
+
+  it('handles 100% probability', () => {
+    expect(expectedRevenue(5000, 100)).toBe(5000)
+  })
 })

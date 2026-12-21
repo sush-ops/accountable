@@ -64,8 +64,8 @@ def get_dashboard(conn: Connection) -> dict:
     for s in ["new", "qualified", "proposal", "negotiation"]:
         rows = stage_map[s]
         total_value = sum(v for v, _ in rows)
-        total_er_raw = sum(int(v * p) for v, p in rows)
-        total_er = (total_er_raw + 50) // 100
+        total_er_raw = sum(v * p for v, p in rows)
+        total_er = int((total_er_raw + 50) // 100)
         pipeline_by_stage.append({"stage": s, "value": total_value, "expected_revenue": total_er})
 
     # Recent activity - fetch from each table and merge in Python
@@ -125,7 +125,7 @@ def get_dashboard(conn: Connection) -> dict:
             "related_id": r.deal_id,
         })
 
-    all_activity.sort(key=lambda x: (x["occurred_at"], -x["id"]), reverse=True)
+    all_activity.sort(key=lambda x: (x["occurred_at"], x["id"]), reverse=True)
     recent_activity = all_activity[:20]
 
     # Follow-ups

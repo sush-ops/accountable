@@ -64,3 +64,42 @@ def test_follow_up_boundaries(client):
     assert today in upcoming_dates
     assert in_7 in upcoming_dates
     assert today not in overdue_dates
+
+
+def test_recent_activity_capped_at_20(client):
+    """recent_activity returns at most 20 entries even when more exist."""
+    contact = client.post("/api/contacts", json={"name": "ManyActs", "status": "lead"}).json()
+    cid = contact["id"]
+
+    for i in range(25):
+        client.post(f"/api/contacts/{cid}/activities", json={
+            "type": "note",
+            "description": f"act {i}",
+            "occurred_at": f"2026-01-{i + 1:02d}T10:00:00",
+        })
+
+    recent = client.get("/api/dashboard").json()["recent_activity"]
+    assert len(recent) == 20
+
+
+def test_recent_activity_tie_breaking_id_desc(client):
+    """recent_activity entries with the same timestamp are ordered by id DESC."""
+    contact = client.post("/api/contacts", json={"name": "TieDash", "status": "lead"}).json()
+    cid = contact["id"]
+
+    # Use a timestamp newer than any seed data so both entries land in the top 20
+    t = "2027-01-01T12:00:00"
+    a1 = client.post(f"/api/contacts/{cid}/activities", json={
+        "type": "note", "description": "lower id", "occurred_at": t,
+    }).json()
+    a2 = client.post(f"/api/contacts/{cid}/activities", json={
+        "type": "call", "description": "higher id", "occurred_at": t,
+    }).json()
+    assert a2["id"] > a1["id"]
+
+    recent = client.get("/api/dashboard").json()["recent_activity"]
+    # Filter by source + related_id to avoid relying on the exact timestamp string format
+    ties = [e for e in recent if e["source"] == "contact_activity" and e["related_id"] == cid]
+    assert len(ties) == 2
+    # Both entries share the same occurred_at → higher id must appear first
+    assert ties[0]["id"] > ties[1]["id"]
