@@ -32,7 +32,7 @@
 ### Phase 4 — Frontend shell ✅
 - Fontsource local fonts: Instrument Sans, Instrument Serif, JetBrains Mono
 - `tokens.css`, `global.css` with full design token set
-- `Shell.tsx`: 84px Midnight rail with 5 nav icons + Sea Green active state
+- `Shell.tsx`: 200px white sidebar — logo ("Account**able**" + tagline), OVERVIEW/RECORDS nav groups, icon+text nav items, Sea Green active state with left accent bar, version footer
 - `lib/api.ts`, `lib/format.ts`, `lib/search.ts`, `lib/meta.ts`, `lib/mutations.ts`
 - Shared components: `PageHeader`, `Panel`, `Dialog`, `Button`, `Field`, `SegmentedControl`, `Skeleton`, `EmptyState`, `DataTable`, `ConfirmDelete`, `RecordHeader`
 - `features/deals/stages.ts` mirror of backend stage logic

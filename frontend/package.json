@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port ${ACCOUNTABLE_WEB_PORT:-5173} --open",
+    "dev": "vite",
     "dev:test": "vite --port 5183",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

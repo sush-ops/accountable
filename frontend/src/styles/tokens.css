@@ -51,8 +51,8 @@
   --text-2xl: 24px;
   --text-3xl: 30px;
 
-  /* Rail width */
-  --rail-width: 84px;
+  /* Sidebar width */
+  --sidebar-width: 200px;
 
   /* Radius */
   --radius-sm: 6px;
