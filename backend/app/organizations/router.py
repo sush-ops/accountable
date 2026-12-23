@@ -1,5 +1,7 @@
-from fastapi import APIRouter, Query
 from typing import Optional
+
+from fastapi import APIRouter, Query
+
 from app.core.db import get_connection
 from app.organizations import service
 from app.organizations.schemas import OrgCreate, OrgUpdate

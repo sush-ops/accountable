@@ -21,9 +21,7 @@ export function ConfirmDelete({
 }: ConfirmDeleteProps) {
   return (
     <Dialog open={open} onClose={onClose} title={title}>
-      <p style={{ color: 'rgba(7,59,76,0.7)', marginBottom: 'var(--space-5)' }}>
-        {description}
-      </p>
+      <p style={{ color: 'rgba(7,59,76,0.7)', marginBottom: 'var(--space-5)' }}>{description}</p>
       <div style={{ display: 'flex', gap: 'var(--space-2)', justifyContent: 'flex-end' }}>
         <Button variant="ghost" onClick={onClose} disabled={isDeleting}>
           Cancel

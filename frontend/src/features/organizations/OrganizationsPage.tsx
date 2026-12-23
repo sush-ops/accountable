@@ -8,7 +8,12 @@ import { DataTable } from '@/components/DataTable'
 import { ConfirmDelete } from '@/components/ConfirmDelete'
 import { Button } from '@/components/Button'
 import { formatDate, website } from '@/lib/format'
-import { useOrganizations, useCreateOrganization, useUpdateOrganization, useDeleteOrganization } from './api'
+import {
+  useOrganizations,
+  useCreateOrganization,
+  useUpdateOrganization,
+  useDeleteOrganization,
+} from './api'
 import { OrganizationForm } from './OrganizationForm'
 import type { Organization, OrganizationInput } from './types'
 
@@ -17,20 +22,30 @@ const columns = [
   col.accessor('name', { header: 'Name' }),
   col.accessor('industry', {
     header: 'Industry',
-    cell: info => info.getValue() ?? '—',
+    cell: (info) => info.getValue() ?? '—',
   }),
   col.accessor('website', {
     header: 'Website',
-    cell: info => {
+    cell: (info) => {
       const v = info.getValue()
-      return v
-        ? <a href={website(v)} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()} style={{ color: 'var(--color-primary-dark)' }}>{v}</a>
-        : '—'
+      return v ? (
+        <a
+          href={website(v)}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          style={{ color: 'var(--color-primary-dark)' }}
+        >
+          {v}
+        </a>
+      ) : (
+        '—'
+      )
     },
   }),
   col.accessor('created_at', {
     header: 'Created',
-    cell: info => formatDate(info.getValue()),
+    cell: (info) => formatDate(info.getValue()),
   }),
 ]
 
@@ -44,25 +59,40 @@ export default function OrganizationsPage() {
   const [deleting, setDeleting] = useState<Organization | null>(null)
   const [formOpen, setFormOpen] = useState(false)
 
-  function openCreate() { setEditing(null); setFormOpen(true) }
-  function openEdit(org: Organization) { setEditing(org); setFormOpen(true) }
+  function openCreate() {
+    setEditing(null)
+    setFormOpen(true)
+  }
+  function openEdit(org: Organization) {
+    setEditing(org)
+    setFormOpen(true)
+  }
 
   return (
     <div>
       <PageHeader
         title="Organizations"
-        action={<Button onClick={openCreate}><Plus size={16} />New organization</Button>}
+        action={
+          <Button onClick={openCreate}>
+            <Plus size={16} />
+            New organization
+          </Button>
+        }
       />
       <Panel>
         <div style={{ marginBottom: 'var(--space-3)' }}>
           <input
             value={q}
-            onChange={e => setSearchParams(e.target.value ? { q: e.target.value } : {})}
+            onChange={(e) => setSearchParams(e.target.value ? { q: e.target.value } : {})}
             placeholder="Search organizations…"
             style={{
-              padding: '8px 12px', border: '1px solid rgba(7,59,76,0.15)',
-              borderRadius: 'var(--radius-md)', fontSize: 'var(--text-sm)',
-              width: 280, background: 'var(--color-surface)', color: 'var(--color-ink)',
+              padding: '8px 12px',
+              border: '1px solid rgba(7,59,76,0.15)',
+              borderRadius: 'var(--radius-md)',
+              fontSize: 'var(--text-sm)',
+              width: 280,
+              background: 'var(--color-surface)',
+              color: 'var(--color-ink)',
             }}
           />
         </div>
@@ -71,7 +101,7 @@ export default function OrganizationsPage() {
           columns={columns}
           isLoading={isLoading}
           searchQuery={q}
-          onRowClick={row => navigate(`/organizations/${row.id}`)}
+          onRowClick={(row) => navigate(`/organizations/${row.id}`)}
           onEdit={openEdit}
           onDelete={setDeleting}
           emptyTitle="No organizations yet"
@@ -99,7 +129,15 @@ export default function OrganizationsPage() {
   )
 }
 
-function OrgFormModal({ open, onClose, initial }: { open: boolean; onClose: () => void; initial?: Organization }) {
+function OrgFormModal({
+  open,
+  onClose,
+  initial,
+}: {
+  open: boolean
+  onClose: () => void
+  initial?: Organization
+}) {
   const createMut = useCreateOrganization()
   const updateMut = useUpdateOrganization(initial?.id ?? 0)
   const mut = initial ? updateMut : createMut

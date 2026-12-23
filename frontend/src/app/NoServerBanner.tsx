@@ -4,8 +4,6 @@ export function NoServerBanner() {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
-    let timer: ReturnType<typeof setInterval>
-
     const check = async () => {
       try {
         const r = await fetch('/api/meta', { signal: AbortSignal.timeout(4000) })
@@ -20,7 +18,7 @@ export function NoServerBanner() {
     }
 
     check()
-    timer = setInterval(check, 5000)
+    const timer = setInterval(check, 5000)
     return () => clearInterval(timer)
   }, [])
 

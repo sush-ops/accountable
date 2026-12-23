@@ -1,7 +1,12 @@
 from datetime import date
+
 from app.deals.stages import (
-    default_probability, is_late, days_late,
-    expected_revenue, total_expected_revenue, STAGE_PROBABILITIES,
+    STAGE_PROBABILITIES,
+    days_late,
+    default_probability,
+    expected_revenue,
+    is_late,
+    total_expected_revenue,
 )
 
 

@@ -1,7 +1,15 @@
 from fastapi import APIRouter
-from app.core.db import get_connection
-from app.tables import organizations, contacts, deals, contact_activities, deal_activities, stage_changes
 from sqlalchemy import delete
+
+from app.core.db import get_connection
+from app.tables import (
+    contact_activities,
+    contacts,
+    deal_activities,
+    deals,
+    organizations,
+    stage_changes,
+)
 
 router = APIRouter(prefix="/api/test")
 
@@ -15,7 +23,8 @@ def reset_db():
         conn.execute(delete(deals))
         conn.execute(delete(contacts))
         conn.execute(delete(organizations))
-    from app.seed.generate import load, generate
     from app.core.clock import now
+    from app.seed.generate import generate, load
+
     data = generate(now())
     load(data)

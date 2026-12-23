@@ -30,15 +30,21 @@ export function Button({
   const variants: Record<string, React.CSSProperties> = {
     primary: { background: 'var(--color-primary)', color: 'var(--color-ink)' },
     destructive: { background: 'var(--color-alert)', color: '#fff' },
-    ghost: { background: 'transparent', color: 'var(--color-ink)', border: '1px solid rgba(7,59,76,0.2)' },
-    icon: { background: 'transparent', color: 'rgba(7,59,76,0.5)', padding: '6px', borderRadius: 'var(--radius-sm)' },
+    ghost: {
+      background: 'transparent',
+      color: 'var(--color-ink)',
+      border: '1px solid rgba(7,59,76,0.2)',
+    },
+    icon: {
+      background: 'transparent',
+      color: 'rgba(7,59,76,0.5)',
+      padding: '6px',
+      borderRadius: 'var(--radius-sm)',
+    },
   }
 
   return (
-    <button
-      style={{ ...base, ...variants[variant], ...style }}
-      {...props}
-    >
+    <button style={{ ...base, ...variants[variant], ...style }} {...props}>
       {children}
     </button>
   )

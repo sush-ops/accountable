@@ -44,32 +44,54 @@ export default function DealPage() {
       />
 
       <Panel>
-        <dl style={{ display: 'grid', gridTemplateColumns: '160px 1fr', rowGap: 12, columnGap: 16 }}>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Stage</dt>
+        <dl
+          style={{ display: 'grid', gridTemplateColumns: '160px 1fr', rowGap: 12, columnGap: 16 }}
+        >
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Stage
+          </dt>
           <dd style={{ margin: 0, display: 'flex', gap: 8, alignItems: 'center' }}>
             <StagePill stage={deal.stage} />
             {late && <LateBadge />}
           </dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Value</dt>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Value
+          </dt>
           <dd style={{ margin: 0 }}>{money(deal.value)}</dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Probability</dt>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Probability
+          </dt>
           <dd style={{ margin: 0 }}>
             {percent(deal.probability)}
             {deal.probability_overridden && (
-              <span style={{ fontSize: 'var(--text-xs)', color: 'rgba(7,59,76,0.5)', marginLeft: 6 }}>
+              <span
+                style={{ fontSize: 'var(--text-xs)', color: 'rgba(7,59,76,0.5)', marginLeft: 6 }}
+              >
                 (set by hand)
               </span>
             )}
           </dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Close date</dt>
-          <dd style={{ margin: 0 }}>{deal.expected_close_date ? formatDate(deal.expected_close_date) : '—'}</dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Contact</dt>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Close date
+          </dt>
+          <dd style={{ margin: 0 }}>
+            {deal.expected_close_date ? formatDate(deal.expected_close_date) : '—'}
+          </dd>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Contact
+          </dt>
           <dd style={{ margin: 0 }}>{deal.contact_name ?? '—'}</dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Created</dt>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Created
+          </dt>
           <dd style={{ margin: 0 }}>{formatDate(deal.created_at)}</dd>
           {deal.notes && (
             <>
-              <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Notes</dt>
+              <dt
+                style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}
+              >
+                Notes
+              </dt>
               <dd style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{deal.notes}</dd>
             </>
           )}

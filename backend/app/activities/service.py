@@ -1,9 +1,10 @@
 from fastapi import HTTPException
-from sqlalchemy import select, delete
+from sqlalchemy import delete, select
 from sqlalchemy.engine import Connection
-from app.tables import contact_activities, deal_activities, contacts, deals
+
 from app.activities.schemas import ActivityCreate, ActivityUpdate
 from app.core.clock import now
+from app.tables import contact_activities, contacts, deal_activities, deals
 
 
 def _row_to_dict(row) -> dict:
@@ -90,9 +91,7 @@ def create_deal_activity(conn: Connection, deal_id: int, data: ActivityCreate) -
 
 
 def update_deal_activity(conn: Connection, activity_id: int, data: ActivityUpdate) -> dict:
-    row = conn.execute(
-        select(deal_activities).where(deal_activities.c.id == activity_id)
-    ).first()
+    row = conn.execute(select(deal_activities).where(deal_activities.c.id == activity_id)).first()
     if row is None:
         raise HTTPException(status_code=404, detail="Activity not found")
     conn.execute(
@@ -107,16 +106,12 @@ def update_deal_activity(conn: Connection, activity_id: int, data: ActivityUpdat
             updated_at=now().replace(tzinfo=None),
         )
     )
-    row = conn.execute(
-        select(deal_activities).where(deal_activities.c.id == activity_id)
-    ).first()
+    row = conn.execute(select(deal_activities).where(deal_activities.c.id == activity_id)).first()
     return _row_to_dict(row)
 
 
 def delete_deal_activity(conn: Connection, activity_id: int) -> None:
-    row = conn.execute(
-        select(deal_activities).where(deal_activities.c.id == activity_id)
-    ).first()
+    row = conn.execute(select(deal_activities).where(deal_activities.c.id == activity_id)).first()
     if row is None:
         raise HTTPException(status_code=404, detail="Activity not found")
     conn.execute(delete(deal_activities).where(deal_activities.c.id == activity_id))

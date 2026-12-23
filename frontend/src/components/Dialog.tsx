@@ -27,52 +27,75 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md' }: 
   return ReactDOM.createPortal(
     <div
       style={{
-        position: 'fixed', inset: 0, zIndex: 1000,
+        position: 'fixed',
+        inset: 0,
+        zIndex: 1000,
         background: 'rgba(7,59,76,0.4)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         padding: 'var(--space-4)',
       }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
       role="dialog"
       aria-modal="true"
       aria-label={title}
     >
-      <div style={{
-        background: 'var(--color-surface)',
-        borderRadius: 'var(--radius-xl)',
-        boxShadow: 'var(--shadow-modal)',
-        width: '100%',
-        maxWidth: widths[size],
-        maxHeight: '90vh',
-        display: 'flex',
-        flexDirection: 'column',
-      }}>
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: 'var(--space-5) var(--space-6)',
-          borderBottom: '1px solid rgba(7,59,76,0.08)',
-        }}>
+      <div
+        style={{
+          background: 'var(--color-surface)',
+          borderRadius: 'var(--radius-xl)',
+          boxShadow: 'var(--shadow-modal)',
+          width: '100%',
+          maxWidth: widths[size],
+          maxHeight: '90vh',
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: 'var(--space-5) var(--space-6)',
+            borderBottom: '1px solid rgba(7,59,76,0.08)',
+          }}
+        >
           <h2 style={{ fontSize: 'var(--text-lg)', fontWeight: 700 }}>{title}</h2>
           <button
             onClick={onClose}
             aria-label="Close"
             style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              fontSize: 20, color: 'rgba(7,59,76,0.5)',
-              width: 32, height: 32, borderRadius: 'var(--radius-sm)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              fontSize: 20,
+              color: 'rgba(7,59,76,0.5)',
+              width: 32,
+              height: 32,
+              borderRadius: 'var(--radius-sm)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
             }}
-          >×</button>
+          >
+            ×
+          </button>
         </div>
-        <div style={{ padding: 'var(--space-6)', overflowY: 'auto', flex: 1 }}>
-          {children}
-        </div>
+        <div style={{ padding: 'var(--space-6)', overflowY: 'auto', flex: 1 }}>{children}</div>
         {footer && (
-          <div style={{
-            padding: 'var(--space-4) var(--space-6)',
-            borderTop: '1px solid rgba(7,59,76,0.08)',
-            display: 'flex', justifyContent: 'flex-end', gap: 'var(--space-3)',
-          }}>
+          <div
+            style={{
+              padding: 'var(--space-4) var(--space-6)',
+              borderTop: '1px solid rgba(7,59,76,0.08)',
+              display: 'flex',
+              justifyContent: 'flex-end',
+              gap: 'var(--space-3)',
+            }}
+          >
             {footer}
           </div>
         )}

@@ -1,6 +1,3 @@
-from datetime import datetime, date
-
-
 def test_crud_deal(client):
     r = client.post("/api/deals", json={"name": "BigDeal", "value": 50000, "stage": "new"})
     assert r.status_code == 201
@@ -9,7 +6,9 @@ def test_crud_deal(client):
     assert deal["stage"] == "new"
     assert deal["probability"] == 10  # default
 
-    r = client.put(f"/api/deals/{did}", json={"name": "BigDeal Updated", "value": 60000, "stage": "new"})
+    r = client.put(
+        f"/api/deals/{did}", json={"name": "BigDeal Updated", "value": 60000, "stage": "new"}
+    )
     assert r.status_code == 200
     assert r.json()["value"] == 60000
 
@@ -46,7 +45,16 @@ def test_stage_change_inserts_stage_change_row(client):
 
 
 def test_probability_overridden_survives_put(client):
-    deal = client.post("/api/deals", json={"name": "D3", "value": 1000, "stage": "new", "probability": 42, "probability_overridden": True}).json()
+    deal = client.post(
+        "/api/deals",
+        json={
+            "name": "D3",
+            "value": 1000,
+            "stage": "new",
+            "probability": 42,
+            "probability_overridden": True,
+        },
+    ).json()
     did = deal["id"]
     assert deal["probability"] == 42
     assert deal["probability_overridden"] is True
@@ -59,7 +67,16 @@ def test_probability_overridden_survives_put(client):
 
 
 def test_probability_overridden_cleared_on_stage_change(client):
-    deal = client.post("/api/deals", json={"name": "D4", "value": 1000, "stage": "new", "probability": 42, "probability_overridden": True}).json()
+    deal = client.post(
+        "/api/deals",
+        json={
+            "name": "D4",
+            "value": 1000,
+            "stage": "new",
+            "probability": 42,
+            "probability_overridden": True,
+        },
+    ).json()
     did = deal["id"]
     r = client.patch(f"/api/deals/{did}/stage", json={"stage": "qualified"})
     assert r.json()["probability_overridden"] is False
@@ -71,7 +88,10 @@ def test_pipeline_position_null_then_manual(client):
     d2 = client.post("/api/deals", json={"name": "P2", "value": 2000, "stage": "new"}).json()
 
     # Set position for d1 (triggers NULL->explicit assignment for all)
-    r = client.patch(f"/api/deals/{d1['id']}/position", json={"stage": "new", "above_position": None, "below_position": None})
+    r = client.patch(
+        f"/api/deals/{d1['id']}/position",
+        json={"stage": "new", "above_position": None, "below_position": None},
+    )
     assert r.status_code == 200
     body = r.json()
     assert "column_positions" in body
@@ -85,9 +105,11 @@ def test_pipeline_position_renumber_on_tiny_gap(client):
     d2 = client.post("/api/deals", json={"name": "Gap2", "value": 2000, "stage": "new"}).json()
 
     # Initialize explicit positions: d1 at top (below=d2 position)
-    r = client.patch(f"/api/deals/{d1['id']}/position", json={"stage": "new", "above_position": None, "below_position": None})
+    r = client.patch(
+        f"/api/deals/{d1['id']}/position",
+        json={"stage": "new", "above_position": None, "below_position": None},
+    )
     positions = r.json()["column_positions"]
-    p1 = positions[str(d1["id"])]
     p2 = positions[str(d2["id"])]
 
     # Squeeze d1 between d2 and itself many times until gap < 1e-9
@@ -95,9 +117,14 @@ def test_pipeline_position_renumber_on_tiny_gap(client):
     above = p2
     below = p2 + 1e-10  # gap well below 1e-9
 
-    r = client.patch(f"/api/deals/{d1['id']}/position", json={
-        "stage": "new", "above_position": above, "below_position": below,
-    })
+    r = client.patch(
+        f"/api/deals/{d1['id']}/position",
+        json={
+            "stage": "new",
+            "above_position": above,
+            "below_position": below,
+        },
+    )
     assert r.status_code == 200
     body = r.json()
     # After renumber all positions are multiples of 1000
@@ -113,17 +140,29 @@ def test_deal_404(client):
 
 # --- probability_overridden via PUT ---
 
+
 def test_put_stage_change_clears_probability_overridden(client):
     """PUT /deals/{id} changing the stage must reset probability to default and clear overridden."""
-    deal = client.post("/api/deals", json={
-        "name": "PO Clear", "value": 1000, "stage": "new", "probability": 42,
-    }).json()
+    deal = client.post(
+        "/api/deals",
+        json={
+            "name": "PO Clear",
+            "value": 1000,
+            "stage": "new",
+            "probability": 42,
+        },
+    ).json()
     did = deal["id"]
     assert deal["probability_overridden"] is True
 
-    r = client.put(f"/api/deals/{did}", json={
-        "name": "PO Clear", "value": 1000, "stage": "qualified",
-    })
+    r = client.put(
+        f"/api/deals/{did}",
+        json={
+            "name": "PO Clear",
+            "value": 1000,
+            "stage": "qualified",
+        },
+    )
     updated = r.json()
     assert updated["stage"] == "qualified"
     assert updated["probability"] == 25
@@ -136,9 +175,15 @@ def test_put_same_stage_explicit_probability_sets_overridden(client):
     did = deal["id"]
     assert deal["probability_overridden"] is False
 
-    r = client.put(f"/api/deals/{did}", json={
-        "name": "PO Set", "value": 1000, "stage": "new", "probability": 42,
-    })
+    r = client.put(
+        f"/api/deals/{did}",
+        json={
+            "name": "PO Set",
+            "value": 1000,
+            "stage": "new",
+            "probability": 42,
+        },
+    )
     updated = r.json()
     assert updated["probability"] == 42
     assert updated["probability_overridden"] is True
@@ -160,15 +205,26 @@ def test_put_stage_change_inserts_stage_change_row(client):
 
 def test_position_patch_cross_column_clears_probability_overridden(client):
     """PATCH /deals/{id}/position to a different stage must clear probability_overridden."""
-    deal = client.post("/api/deals", json={
-        "name": "PP Cross", "value": 1000, "stage": "new", "probability": 42,
-    }).json()
+    deal = client.post(
+        "/api/deals",
+        json={
+            "name": "PP Cross",
+            "value": 1000,
+            "stage": "new",
+            "probability": 42,
+        },
+    ).json()
     did = deal["id"]
     assert deal["probability_overridden"] is True
 
-    client.patch(f"/api/deals/{did}/position", json={
-        "stage": "qualified", "above_position": None, "below_position": None,
-    })
+    client.patch(
+        f"/api/deals/{did}/position",
+        json={
+            "stage": "qualified",
+            "above_position": None,
+            "below_position": None,
+        },
+    )
 
     updated = client.get(f"/api/deals/{did}").json()
     assert updated["stage"] == "qualified"
@@ -178,18 +234,31 @@ def test_position_patch_cross_column_clears_probability_overridden(client):
 
 # --- timeline tie-breaking ---
 
+
 def test_timeline_tie_breaking_id_desc(client):
     """Two timeline entries with identical timestamps must be ordered by id DESC."""
-    deal = client.post("/api/deals", json={"name": "Tie Deal", "value": 1000, "stage": "new"}).json()
+    deal = client.post(
+        "/api/deals", json={"name": "Tie Deal", "value": 1000, "stage": "new"}
+    ).json()
     did = deal["id"]
 
     t = "2026-06-01T12:00:00"
-    a1 = client.post(f"/api/deals/{did}/activities", json={
-        "type": "note", "description": "first", "occurred_at": t,
-    }).json()
-    a2 = client.post(f"/api/deals/{did}/activities", json={
-        "type": "call", "description": "second", "occurred_at": t,
-    }).json()
+    a1 = client.post(
+        f"/api/deals/{did}/activities",
+        json={
+            "type": "note",
+            "description": "first",
+            "occurred_at": t,
+        },
+    ).json()
+    a2 = client.post(
+        f"/api/deals/{did}/activities",
+        json={
+            "type": "call",
+            "description": "second",
+            "occurred_at": t,
+        },
+    ).json()
     assert a2["id"] > a1["id"]
 
     timeline = client.get(f"/api/deals/{did}").json()["timeline"]

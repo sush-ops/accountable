@@ -16,7 +16,12 @@ export function usePipeline() {
 
 export function useUpdatePosition() {
   return useSave(
-    ({ dealId, stage, above_position, below_position }: {
+    ({
+      dealId,
+      stage,
+      above_position,
+      below_position,
+    }: {
       dealId: number
       stage: string
       above_position?: number | null

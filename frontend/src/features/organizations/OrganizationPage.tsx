@@ -37,20 +37,41 @@ export default function OrganizationPage() {
       />
 
       <Panel>
-        <dl style={{ display: 'grid', gridTemplateColumns: '160px 1fr', rowGap: 12, columnGap: 16 }}>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Industry</dt>
+        <dl
+          style={{ display: 'grid', gridTemplateColumns: '160px 1fr', rowGap: 12, columnGap: 16 }}
+        >
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Industry
+          </dt>
           <dd style={{ margin: 0 }}>{org.industry ?? '—'}</dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Website</dt>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Website
+          </dt>
           <dd style={{ margin: 0 }}>
-            {org.website
-              ? <a href={website(org.website)} target="_blank" rel="noreferrer" style={{ color: 'var(--color-primary-dark)' }}>{org.website}</a>
-              : '—'}
+            {org.website ? (
+              <a
+                href={website(org.website)}
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: 'var(--color-primary-dark)' }}
+              >
+                {org.website}
+              </a>
+            ) : (
+              '—'
+            )}
           </dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Created</dt>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Created
+          </dt>
           <dd style={{ margin: 0 }}>{formatDate(org.created_at)}</dd>
           {org.notes && (
             <>
-              <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Notes</dt>
+              <dt
+                style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}
+              >
+                Notes
+              </dt>
               <dd style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{org.notes}</dd>
             </>
           )}

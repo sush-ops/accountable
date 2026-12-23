@@ -28,10 +28,22 @@ interface ContactFormProps {
   fieldErrors?: Record<string, string>
 }
 
-export function ContactForm({ open, onClose, onSubmit, initial, isPending, fieldErrors }: ContactFormProps) {
+export function ContactForm({
+  open,
+  onClose,
+  onSubmit,
+  initial,
+  isPending,
+  fieldErrors,
+}: ContactFormProps) {
   const { data: orgs = [] } = useOrganizations()
 
-  const { register, handleSubmit, formState: { errors }, reset } = useForm<FormValues>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       name: initial?.name ?? '',
@@ -75,7 +87,12 @@ export function ContactForm({ open, onClose, onSubmit, initial, isPending, field
           <input {...register('name')} style={inputStyle} placeholder="Jane Smith" />
         </Field>
         <Field label="Email" error={errors.email?.message ?? fieldErrors?.email}>
-          <input {...register('email')} type="email" style={inputStyle} placeholder="jane@example.com" />
+          <input
+            {...register('email')}
+            type="email"
+            style={inputStyle}
+            placeholder="jane@example.com"
+          />
         </Field>
         <Field label="Phone" error={errors.phone?.message}>
           <input {...register('phone')} style={inputStyle} placeholder="+1 555 000 0000" />
@@ -90,15 +107,26 @@ export function ContactForm({ open, onClose, onSubmit, initial, isPending, field
         <Field label="Organization" error={errors.organization_id?.message}>
           <select {...register('organization_id')} style={inputStyle}>
             <option value="">— none —</option>
-            {orgs.map(o => <option key={o.id} value={String(o.id)}>{o.name}</option>)}
+            {orgs.map((o) => (
+              <option key={o.id} value={String(o.id)}>
+                {o.name}
+              </option>
+            ))}
           </select>
         </Field>
         <Field label="Notes" error={errors.notes?.message}>
-          <textarea {...register('notes')} style={{ ...inputStyle, minHeight: 72, resize: 'vertical' }} />
+          <textarea
+            {...register('notes')}
+            style={{ ...inputStyle, minHeight: 72, resize: 'vertical' }}
+          />
         </Field>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--space-2)' }}>
-          <Button type="button" variant="ghost" onClick={onClose} disabled={isPending}>Cancel</Button>
-          <Button type="submit" disabled={isPending}>{isPending ? 'Saving…' : 'Save'}</Button>
+          <Button type="button" variant="ghost" onClick={onClose} disabled={isPending}>
+            Cancel
+          </Button>
+          <Button type="submit" disabled={isPending}>
+            {isPending ? 'Saving…' : 'Save'}
+          </Button>
         </div>
       </form>
     </Dialog>

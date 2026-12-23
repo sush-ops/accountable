@@ -44,6 +44,7 @@ def test_test_reset_absent_without_flag(db_path, monkeypatch):
     db_mod._engine = None
 
     from app.main import create_app
+
     application = create_app()
     with TestClient(application) as c:
         r = c.post("/api/test/reset")

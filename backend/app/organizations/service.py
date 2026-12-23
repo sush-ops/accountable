@@ -1,19 +1,24 @@
-from datetime import datetime
 from typing import Optional
+
 from fastapi import HTTPException
-from sqlalchemy import select, delete
+from sqlalchemy import delete, select
 from sqlalchemy.engine import Connection
-from app.tables import organizations, contacts, deals
-from app.organizations.schemas import OrgCreate, OrgUpdate, OrgRow, OrgDetail, LinkedContact, LinkedDeal
+
 from app.core.clock import now
+from app.organizations.schemas import (
+    OrgCreate,
+    OrgUpdate,
+)
+from app.tables import contacts, deals, organizations
 
 
 def _row_to_dict(row) -> dict:
     return dict(row._mapping)
 
 
-def list_orgs(conn: Connection, search: Optional[str] = None,
-              sort: str = "name", order: str = "asc") -> list[dict]:
+def list_orgs(
+    conn: Connection, search: Optional[str] = None, sort: str = "name", order: str = "asc"
+) -> list[dict]:
     q = select(organizations)
     if search:
         q = q.where(organizations.c.name.ilike(f"%{search}%"))

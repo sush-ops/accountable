@@ -1,5 +1,7 @@
 def test_crud_contact(client):
-    r = client.post("/api/contacts", json={"name": "Alice", "email": "alice@example.com", "status": "lead"})
+    r = client.post(
+        "/api/contacts", json={"name": "Alice", "email": "alice@example.com", "status": "lead"}
+    )
     assert r.status_code == 201
     contact = r.json()
     cid = contact["id"]
@@ -43,12 +45,16 @@ def test_contact_status_filter(client):
 def test_cascade_delete_activities(client):
     contact = client.post("/api/contacts", json={"name": "CascadeMe", "status": "lead"}).json()
     cid = contact["id"]
-    from datetime import datetime
-    client.post(f"/api/contacts/{cid}/activities", json={
-        "type": "note",
-        "description": "test",
-        "occurred_at": datetime.utcnow().isoformat(),
-    })
+    from datetime import UTC, datetime
+
+    client.post(
+        f"/api/contacts/{cid}/activities",
+        json={
+            "type": "note",
+            "description": "test",
+            "occurred_at": datetime.now(UTC).isoformat(),
+        },
+    )
     r = client.delete(f"/api/contacts/{cid}")
     assert r.status_code == 204
 

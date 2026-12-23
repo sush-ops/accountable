@@ -1,7 +1,9 @@
 from contextlib import contextmanager
 from typing import Generator
-from sqlalchemy import create_engine, event, text
+
+from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Connection
+
 from app.core.config import settings
 from app.tables import metadata
 

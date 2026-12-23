@@ -1,7 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import {
-  LayoutDashboard, Building2, Users, Briefcase, KanbanSquare,
-} from 'lucide-react'
+import { LayoutDashboard, Building2, Users, Briefcase, KanbanSquare } from 'lucide-react'
 
 const NAV_OVERVIEW = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
@@ -14,7 +12,15 @@ const NAV_RECORDS = [
   { to: '/deals', icon: Briefcase, label: 'Deals' },
 ]
 
-function NavItem({ to, icon: Icon, label }: { to: string; icon: React.ElementType; label: string }) {
+function NavItem({
+  to,
+  icon: Icon,
+  label,
+}: {
+  to: string
+  icon: React.ElementType
+  label: string
+}) {
   return (
     <NavLink
       to={to}
@@ -32,9 +38,7 @@ function NavItem({ to, icon: Icon, label }: { to: string; icon: React.ElementTyp
         background: isActive
           ? 'linear-gradient(90deg, rgba(6,214,160,.08), transparent)'
           : 'transparent',
-        borderLeft: isActive
-          ? '3px solid var(--color-primary)'
-          : '3px solid transparent',
+        borderLeft: isActive ? '3px solid var(--color-primary)' : '3px solid transparent',
         transition: 'background 0.12s, color 0.12s',
       })}
     >
@@ -111,7 +115,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           >
             Overview
           </div>
-          {NAV_OVERVIEW.map(item => (
+          {NAV_OVERVIEW.map((item) => (
             <NavItem key={item.to} {...item} />
           ))}
 
@@ -130,7 +134,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           >
             Records
           </div>
-          {NAV_RECORDS.map(item => (
+          {NAV_RECORDS.map((item) => (
             <NavItem key={item.to} {...item} />
           ))}
         </div>
@@ -149,9 +153,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </nav>
 
-      <main style={{ flex: 1, overflow: 'auto', padding: 'var(--space-6)' }}>
-        {children}
-      </main>
+      <main style={{ flex: 1, overflow: 'auto', padding: 'var(--space-6)' }}>{children}</main>
     </div>
   )
 }

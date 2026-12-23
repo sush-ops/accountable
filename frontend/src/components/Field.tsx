@@ -10,18 +10,23 @@ interface FieldProps {
 export function Field({ label, error, required, children }: FieldProps) {
   return (
     <div style={{ marginBottom: 'var(--space-4)' }}>
-      <label style={{
-        display: 'block',
-        fontWeight: 600,
-        fontSize: 'var(--text-sm)',
-        marginBottom: 6,
-        color: 'var(--color-ink)',
-      }}>
-        {label}{required && <span style={{ color: 'var(--color-alert)', marginLeft: 2 }}>*</span>}
+      <label
+        style={{
+          display: 'block',
+          fontWeight: 600,
+          fontSize: 'var(--text-sm)',
+          marginBottom: 6,
+          color: 'var(--color-ink)',
+        }}
+      >
+        {label}
+        {required && <span style={{ color: 'var(--color-alert)', marginLeft: 2 }}>*</span>}
       </label>
       {children}
       {error && (
-        <p style={{ color: 'var(--color-alert)', fontSize: 'var(--text-xs)', marginTop: 4 }}>{error}</p>
+        <p style={{ color: 'var(--color-alert)', fontSize: 'var(--text-xs)', marginTop: 4 }}>
+          {error}
+        </p>
       )}
     </div>
   )

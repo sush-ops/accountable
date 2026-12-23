@@ -25,7 +25,15 @@ def test_pipeline_board_totals_exclude_won_lost(client):
     # Won deal with current quarter date
     today = date.today()
     close_this_quarter = str(today)
-    client.post("/api/deals", json={"name": "Won", "value": 10000, "stage": "won", "expected_close_date": close_this_quarter})
+    client.post(
+        "/api/deals",
+        json={
+            "name": "Won",
+            "value": 10000,
+            "stage": "won",
+            "expected_close_date": close_this_quarter,
+        },
+    )
     r = client.get("/api/pipeline")
     body = r.json()
     # open_value should include Open but not Won

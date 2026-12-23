@@ -8,10 +8,7 @@ export function matchesSearch(item: Record<string, unknown>, query: string): boo
   return false
 }
 
-export function filterBySearch<T>(
-  items: T[],
-  query: string,
-): T[] {
+export function filterBySearch<T>(items: T[], query: string): T[] {
   if (!query.trim()) return items
-  return items.filter(item => matchesSearch(item as Record<string, unknown>, query))
+  return items.filter((item) => matchesSearch(item as Record<string, unknown>, query))
 }

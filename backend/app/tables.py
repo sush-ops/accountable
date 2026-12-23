@@ -1,7 +1,16 @@
 from sqlalchemy import (
-    MetaData, Table, Column,
-    Integer, Text, Float, Boolean, DateTime, Date,
-    ForeignKey, CheckConstraint, Index,
+    Boolean,
+    CheckConstraint,
+    Column,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    MetaData,
+    Table,
+    Text,
 )
 
 metadata = MetaData()

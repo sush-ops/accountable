@@ -1,5 +1,3 @@
-import os
-import tempfile
 import pytest
 from fastapi.testclient import TestClient
 
@@ -22,6 +20,7 @@ def empty_app(db_path, monkeypatch):
     db_mod._engine = None
 
     from app.main import create_app
+
     application = create_app()
     with TestClient(application, raise_server_exceptions=True) as client:
         yield client

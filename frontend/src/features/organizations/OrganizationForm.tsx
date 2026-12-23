@@ -26,9 +26,19 @@ interface OrganizationFormProps {
 }
 
 export function OrganizationForm({
-  open, onClose, onSubmit, initial, isPending, fieldErrors,
+  open,
+  onClose,
+  onSubmit,
+  initial,
+  isPending,
+  fieldErrors,
 }: OrganizationFormProps) {
-  const { register, handleSubmit, formState: { errors }, reset } = useForm<FormValues>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       name: initial?.name ?? '',
@@ -50,7 +60,11 @@ export function OrganizationForm({
   }, [open, initial, reset])
 
   return (
-    <Dialog open={open} onClose={onClose} title={initial ? 'Edit organization' : 'New organization'}>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title={initial ? 'Edit organization' : 'New organization'}
+    >
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <Field label="Name" required error={errors.name?.message ?? fieldErrors?.name}>
           <input {...register('name')} style={inputStyle} placeholder="Acme Corp" />

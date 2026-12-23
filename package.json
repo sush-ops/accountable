@@ -12,7 +12,11 @@
     "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
     "test:backend": "uv run pytest",
     "test:frontend": "npm run test --workspace frontend",
-    "test:e2e": "playwright test --forbid-only"
+    "test:e2e": "playwright test --forbid-only",
+    "check:static": "npm run lint --workspace frontend && npm run typecheck --workspace frontend && uv run ruff format --check backend && uv run ruff check backend && gitleaks detect --no-git --source .",
+    "check:quick": "npm run check:static && npm run test:backend && npm run test:frontend",
+    "check": "npm run check:static && npm test",
+    "format": "npm run format --workspace frontend && uv run ruff format backend"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",

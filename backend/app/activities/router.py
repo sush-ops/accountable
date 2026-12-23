@@ -1,7 +1,8 @@
 from fastapi import APIRouter
-from app.core.db import get_connection
+
 from app.activities import service
 from app.activities.schemas import ActivityCreate, ActivityUpdate
+from app.core.db import get_connection
 
 router = APIRouter(tags=["activities"])
 

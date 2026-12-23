@@ -23,29 +23,23 @@ export function useDeal(id: number) {
 }
 
 export function useCreateDeal() {
-  return useSave(
-    (data: DealInput) => api.post<Deal>('/api/deals', data),
-    { successMessage: 'Deal created' },
-  )
+  return useSave((data: DealInput) => api.post<Deal>('/api/deals', data), {
+    successMessage: 'Deal created',
+  })
 }
 
 export function useUpdateDeal(id: number) {
-  return useSave(
-    (data: DealInput) => api.put<Deal>(`/api/deals/${id}`, data),
-    { successMessage: 'Deal saved' },
-  )
+  return useSave((data: DealInput) => api.put<Deal>(`/api/deals/${id}`, data), {
+    successMessage: 'Deal saved',
+  })
 }
 
 export function useChangeDealStage(id: number) {
-  return useSave(
-    (data: { stage: DealStage; expected_close_date?: string | null }) =>
-      api.patch<Deal>(`/api/deals/${id}/stage`, data),
+  return useSave((data: { stage: DealStage; expected_close_date?: string | null }) =>
+    api.patch<Deal>(`/api/deals/${id}/stage`, data),
   )
 }
 
 export function useDeleteDeal() {
-  return useSave(
-    (id: number) => api.delete(`/api/deals/${id}`),
-    { successMessage: 'Deal deleted' },
-  )
+  return useSave((id: number) => api.delete(`/api/deals/${id}`), { successMessage: 'Deal deleted' })
 }

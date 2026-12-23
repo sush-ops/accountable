@@ -40,7 +40,11 @@ export function defaultProbability(stage: string): number {
   return STAGE_PROBABILITIES[stage] ?? 0
 }
 
-export function isLate(stage: string, expectedCloseDate: string | null | undefined, today: string): boolean {
+export function isLate(
+  stage: string,
+  expectedCloseDate: string | null | undefined,
+  today: string,
+): boolean {
   if (stage === 'won' || stage === 'lost') return false
   if (!expectedCloseDate) return false
   return expectedCloseDate < today

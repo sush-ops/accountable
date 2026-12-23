@@ -1,0 +1,8 @@
+title = "Accountable gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlist.paths]]
+description = "Local .env files are git-ignored and expected to contain secrets"
+regex = '''(^|[/\\])\.env$'''

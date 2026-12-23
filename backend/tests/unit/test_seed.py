@@ -1,16 +1,16 @@
-from datetime import datetime, date, timedelta
+from datetime import datetime, timedelta
+
 from app.seed.generate import generate
 
-
 AWKWARD_DATES = [
-    datetime(2026, 1, 1, 0, 0, 0),         # Jan 1
-    datetime(2026, 3, 31, 23, 59, 59),      # quarter boundary
-    datetime(2026, 7, 1, 0, 0, 0),          # start of Q3
-    datetime(2026, 12, 31, 12, 0, 0),       # Dec 31
-    datetime(2024, 2, 29, 12, 0, 0),        # leap day
-    datetime(2026, 6, 14, 10, 0, 0),        # Sunday
-    datetime(2026, 6, 15, 10, 0, 0),        # Monday
-    datetime(2025, 12, 31, 23, 59, 59),     # year boundary
+    datetime(2026, 1, 1, 0, 0, 0),  # Jan 1
+    datetime(2026, 3, 31, 23, 59, 59),  # quarter boundary
+    datetime(2026, 7, 1, 0, 0, 0),  # start of Q3
+    datetime(2026, 12, 31, 12, 0, 0),  # Dec 31
+    datetime(2024, 2, 29, 12, 0, 0),  # leap day
+    datetime(2026, 6, 14, 10, 0, 0),  # Sunday
+    datetime(2026, 6, 15, 10, 0, 0),  # Monday
+    datetime(2025, 12, 31, 23, 59, 59),  # year boundary
 ]
 
 
@@ -77,13 +77,17 @@ def test_overdue_and_upcoming_follow_ups_present():
         today = dt.date()
 
         overdue = [
-            ca for ca in data["contact_activities"]
-            if ca.get("follow_up_date") and not ca["follow_up_done"]
+            ca
+            for ca in data["contact_activities"]
+            if ca.get("follow_up_date")
+            and not ca["follow_up_done"]
             and ca["follow_up_date"] < today
         ]
         upcoming = [
-            ca for ca in data["contact_activities"]
-            if ca.get("follow_up_date") and not ca["follow_up_done"]
+            ca
+            for ca in data["contact_activities"]
+            if ca.get("follow_up_date")
+            and not ca["follow_up_done"]
             and today <= ca["follow_up_date"] <= today + timedelta(days=14)
         ]
 

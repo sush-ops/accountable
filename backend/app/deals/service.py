@@ -1,19 +1,28 @@
 from typing import Optional
+
 from fastapi import HTTPException
-from sqlalchemy import select, delete
+from sqlalchemy import delete, select
 from sqlalchemy.engine import Connection
-from app.tables import deals, organizations, contacts, deal_activities, stage_changes, contact_activities
-from app.deals.schemas import DealCreate, DealUpdate, StageChange, PositionChange
-from app.deals.stages import default_probability
+
 from app.core.clock import now
+from app.deals.schemas import DealCreate, DealUpdate, PositionChange, StageChange
+from app.deals.stages import default_probability
+from app.tables import (
+    contacts,
+    deal_activities,
+    deals,
+    organizations,
+    stage_changes,
+)
 
 
 def _row_to_dict(row) -> dict:
     return dict(row._mapping)
 
 
-def list_deals(conn: Connection, search: Optional[str] = None,
-               sort: str = "name", order: str = "asc") -> list[dict]:
+def list_deals(
+    conn: Connection, search: Optional[str] = None, sort: str = "name", order: str = "asc"
+) -> list[dict]:
     q = select(deals)
     if search:
         q = q.where(deals.c.name.ilike(f"%{search}%"))
@@ -37,21 +46,17 @@ def get_deal(conn: Connection, deal_id: int) -> dict:
         deal["organization"] = None
 
     if deal["contact_id"]:
-        contact = conn.execute(
-            select(contacts).where(contacts.c.id == deal["contact_id"])
-        ).first()
+        contact = conn.execute(select(contacts).where(contacts.c.id == deal["contact_id"])).first()
         deal["contact"] = _row_to_dict(contact) if contact else None
     else:
         deal["contact"] = None
 
     activities = conn.execute(
-        select(deal_activities)
-        .where(deal_activities.c.deal_id == deal_id)
+        select(deal_activities).where(deal_activities.c.deal_id == deal_id)
     ).fetchall()
 
     changes = conn.execute(
-        select(stage_changes)
-        .where(stage_changes.c.deal_id == deal_id)
+        select(stage_changes).where(stage_changes.c.deal_id == deal_id)
     ).fetchall()
 
     timeline = []
@@ -204,9 +209,7 @@ def update_position(conn: Connection, deal_id: int, data: PositionChange) -> dic
         # Assign integer positions to all cards
         for i, d in enumerate(col_deals):
             conn.execute(
-                deals.update()
-                .where(deals.c.id == d.id)
-                .values(pipeline_position=(i + 1) * 1000)
+                deals.update().where(deals.c.id == d.id).values(pipeline_position=(i + 1) * 1000)
             )
         col_deals = conn.execute(
             select(deals.c.id, deals.c.pipeline_position, deals.c.expected_close_date)
@@ -220,7 +223,11 @@ def update_position(conn: Connection, deal_id: int, data: PositionChange) -> dic
 
     if above is None and below is None:
         # Drop at bottom
-        last = max((d.pipeline_position or 0) for d in col_deals if d.id != deal_id) if col_deals else 0
+        last = (
+            max((d.pipeline_position or 0) for d in col_deals if d.id != deal_id)
+            if col_deals
+            else 0
+        )
         new_pos = last + 1000
     elif above is None:
         # Drop at top
@@ -233,10 +240,7 @@ def update_position(conn: Connection, deal_id: int, data: PositionChange) -> dic
 
     # Renumber if gap too small
     others = [d for d in col_deals if d.id != deal_id]
-    min_gap = min(
-        (abs(new_pos - (d.pipeline_position or 0)) for d in others),
-        default=float("inf")
-    )
+    min_gap = min((abs(new_pos - (d.pipeline_position or 0)) for d in others), default=float("inf"))
     if min_gap < 1e-9:
         # Collect all deals including the current one with its new position
         all_with_new = [(d.id, d.pipeline_position) for d in others] + [(deal_id, new_pos)]
@@ -258,8 +262,7 @@ def update_position(conn: Connection, deal_id: int, data: PositionChange) -> dic
 
     # Return updated positions for all deals in column
     updated = conn.execute(
-        select(deals.c.id, deals.c.pipeline_position)
-        .where(deals.c.stage == data.stage)
+        select(deals.c.id, deals.c.pipeline_position).where(deals.c.stage == data.stage)
     ).fetchall()
     return {
         "deal_id": deal_id,

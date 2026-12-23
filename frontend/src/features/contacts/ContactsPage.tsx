@@ -21,19 +21,19 @@ const columns = [
   col.accessor('name', { header: 'Name' }),
   col.accessor('organization_name', {
     header: 'Organization',
-    cell: info => info.getValue() ?? '—',
+    cell: (info) => info.getValue() ?? '—',
   }),
   col.accessor('email', {
     header: 'Email',
-    cell: info => info.getValue() ?? '—',
+    cell: (info) => info.getValue() ?? '—',
   }),
   col.accessor('status', {
     header: 'Status',
-    cell: info => <StatusPill status={info.getValue() as ContactStatus} />,
+    cell: (info) => <StatusPill status={info.getValue() as ContactStatus} />,
   }),
   col.accessor('created_at', {
     header: 'Created',
-    cell: info => formatDate(info.getValue()),
+    cell: (info) => formatDate(info.getValue()),
   }),
 ]
 
@@ -49,13 +49,13 @@ export default function ContactsPage() {
   const [deleting, setDeleting] = useState<Contact | null>(null)
   const [formOpen, setFormOpen] = useState(false)
 
-  const filtered = statusFilter === 'all' ? all : all.filter(c => c.status === statusFilter)
+  const filtered = statusFilter === 'all' ? all : all.filter((c) => c.status === statusFilter)
 
   const counts = {
     all: all.length,
-    lead: all.filter(c => c.status === 'lead').length,
-    qualified: all.filter(c => c.status === 'qualified').length,
-    customer: all.filter(c => c.status === 'customer').length,
+    lead: all.filter((c) => c.status === 'lead').length,
+    qualified: all.filter((c) => c.status === 'qualified').length,
+    customer: all.filter((c) => c.status === 'customer').length,
   }
 
   function setStatus(s: StatusFilter) {
@@ -65,14 +65,25 @@ export default function ContactsPage() {
     setSearchParams(params)
   }
 
-  function openCreate() { setEditing(null); setFormOpen(true) }
-  function openEdit(c: Contact) { setEditing(c); setFormOpen(true) }
+  function openCreate() {
+    setEditing(null)
+    setFormOpen(true)
+  }
+  function openEdit(c: Contact) {
+    setEditing(c)
+    setFormOpen(true)
+  }
 
   return (
     <div>
       <PageHeader
         title="Contacts"
-        action={<Button onClick={openCreate}><Plus size={16} />New contact</Button>}
+        action={
+          <Button onClick={openCreate}>
+            <Plus size={16} />
+            New contact
+          </Button>
+        }
       />
 
       <div style={{ marginBottom: 'var(--space-3)' }}>
@@ -84,7 +95,7 @@ export default function ContactsPage() {
             { value: 'customer', label: 'Customers', count: counts.customer },
           ]}
           value={statusFilter}
-          onChange={v => setStatus(v as StatusFilter)}
+          onChange={(v) => setStatus(v as StatusFilter)}
         />
       </div>
 
@@ -92,7 +103,7 @@ export default function ContactsPage() {
         <div style={{ marginBottom: 'var(--space-3)' }}>
           <input
             value={q}
-            onChange={e => {
+            onChange={(e) => {
               const params: Record<string, string> = {}
               if (e.target.value) params.q = e.target.value
               if (statusFilter !== 'all') params.status = statusFilter
@@ -100,9 +111,13 @@ export default function ContactsPage() {
             }}
             placeholder="Search contacts…"
             style={{
-              padding: '8px 12px', border: '1px solid rgba(7,59,76,0.15)',
-              borderRadius: 'var(--radius-md)', fontSize: 'var(--text-sm)',
-              width: 280, background: 'var(--color-surface)', color: 'var(--color-ink)',
+              padding: '8px 12px',
+              border: '1px solid rgba(7,59,76,0.15)',
+              borderRadius: 'var(--radius-md)',
+              fontSize: 'var(--text-sm)',
+              width: 280,
+              background: 'var(--color-surface)',
+              color: 'var(--color-ink)',
             }}
           />
         </div>
@@ -111,7 +126,7 @@ export default function ContactsPage() {
           columns={columns}
           isLoading={isLoading}
           searchQuery={q}
-          onRowClick={row => navigate(`/contacts/${row.id}`)}
+          onRowClick={(row) => navigate(`/contacts/${row.id}`)}
           onEdit={openEdit}
           onDelete={setDeleting}
           emptyTitle="No contacts"
@@ -139,7 +154,15 @@ export default function ContactsPage() {
   )
 }
 
-function ContactFormModal({ open, onClose, initial }: { open: boolean; onClose: () => void; initial?: Contact }) {
+function ContactFormModal({
+  open,
+  onClose,
+  initial,
+}: {
+  open: boolean
+  onClose: () => void
+  initial?: Contact
+}) {
   const createMut = useCreateContact()
   const updateMut = useUpdateContact(initial?.id ?? 0)
   const mut = initial ? updateMut : createMut

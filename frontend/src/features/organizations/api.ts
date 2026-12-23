@@ -23,10 +23,9 @@ export function useOrganization(id: number) {
 }
 
 export function useCreateOrganization() {
-  return useSave(
-    (data: OrganizationInput) => api.post<Organization>('/api/organizations', data),
-    { successMessage: 'Organization created' },
-  )
+  return useSave((data: OrganizationInput) => api.post<Organization>('/api/organizations', data), {
+    successMessage: 'Organization created',
+  })
 }
 
 export function useUpdateOrganization(id: number) {
@@ -37,8 +36,7 @@ export function useUpdateOrganization(id: number) {
 }
 
 export function useDeleteOrganization() {
-  return useSave(
-    (id: number) => api.delete(`/api/organizations/${id}`),
-    { successMessage: 'Organization deleted' },
-  )
+  return useSave((id: number) => api.delete(`/api/organizations/${id}`), {
+    successMessage: 'Organization deleted',
+  })
 }

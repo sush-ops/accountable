@@ -16,15 +16,17 @@ const STATUS_COLORS: Record<ContactStatus, { bg: string; color: string }> = {
 export function StatusPill({ status }: { status: ContactStatus }) {
   const { bg, color } = STATUS_COLORS[status] ?? STATUS_COLORS.lead
   return (
-    <span style={{
-      display: 'inline-block',
-      padding: '2px 8px',
-      borderRadius: 'var(--radius-full)',
-      background: bg,
-      color,
-      fontSize: 'var(--text-xs)',
-      fontWeight: 600,
-    }}>
+    <span
+      style={{
+        display: 'inline-block',
+        padding: '2px 8px',
+        borderRadius: 'var(--radius-full)',
+        background: bg,
+        color,
+        fontSize: 'var(--text-xs)',
+        fontWeight: 600,
+      }}
+    >
       {STATUS_LABEL[status] ?? status}
     </span>
   )

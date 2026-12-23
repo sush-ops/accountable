@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Query
 from typing import Optional
-from app.core.db import get_connection
+
+from fastapi import APIRouter, Query
+
 from app.contacts import service
 from app.contacts.schemas import ContactCreate, ContactUpdate
+from app.core.db import get_connection
 
 router = APIRouter(prefix="/api/contacts", tags=["contacts"])
 

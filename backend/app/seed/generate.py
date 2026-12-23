@@ -1,12 +1,19 @@
-from datetime import datetime, date, timedelta
-from typing import Any
 import random
+from datetime import date, datetime, timedelta
+from typing import Any
 
-from app.seed.names import (
-    COMPANY_NAMES, INDUSTRIES, WEBSITES, FIRST_NAMES, LAST_NAMES,
-    JOB_TITLES, DEAL_PREFIXES, DEAL_SUFFIXES, ACTIVITY_NOTES,
-)
 from app.deals.stages import default_probability
+from app.seed.names import (
+    ACTIVITY_NOTES,
+    COMPANY_NAMES,
+    DEAL_PREFIXES,
+    DEAL_SUFFIXES,
+    FIRST_NAMES,
+    INDUSTRIES,
+    JOB_TITLES,
+    LAST_NAMES,
+    WEBSITES,
+)
 
 
 def _rand_date_in_range(rng: random.Random, start: date, end: date) -> date:
@@ -18,16 +25,18 @@ def _rand_date_in_range(rng: random.Random, start: date, end: date) -> date:
 
 def generate(now: datetime, seed: int = 42) -> dict[str, Any]:
     rng = random.Random(seed)
-    today = now.date() if hasattr(now, 'date') else now
+    today = now.date() if hasattr(now, "date") else now
 
     orgs = []
     for i in range(11):
-        orgs.append({
-            "name": COMPANY_NAMES[i],
-            "website": WEBSITES[i],
-            "industry": INDUSTRIES[i % len(INDUSTRIES)],
-            "notes": f"Key account in {INDUSTRIES[i % len(INDUSTRIES)]}.",
-        })
+        orgs.append(
+            {
+                "name": COMPANY_NAMES[i],
+                "website": WEBSITES[i],
+                "industry": INDUSTRIES[i % len(INDUSTRIES)],
+                "notes": f"Key account in {INDUSTRIES[i % len(INDUSTRIES)]}.",
+            }
+        )
 
     contacts = []
     statuses = ["lead", "qualified", "customer"]
@@ -37,24 +46,26 @@ def generate(now: datetime, seed: int = 42) -> dict[str, Any]:
         org_idx = i % len(orgs)
         # Distribute statuses: ~1/3 each
         status = statuses[i % 3]
-        contacts.append({
-            "name": f"{fname} {lname}",
-            "email": f"{fname.lower()}.{lname.lower()}@{WEBSITES[org_idx]}",
-            "phone": f"+1-555-{100 + i:03d}-{1000 + i:04d}",
-            "job_title": JOB_TITLES[i % len(JOB_TITLES)],
-            "org_idx": org_idx,
-            "status": status,
-        })
+        contacts.append(
+            {
+                "name": f"{fname} {lname}",
+                "email": f"{fname.lower()}.{lname.lower()}@{WEBSITES[org_idx]}",
+                "phone": f"+1-555-{100 + i:03d}-{1000 + i:04d}",
+                "job_title": JOB_TITLES[i % len(JOB_TITLES)],
+                "org_idx": org_idx,
+                "status": status,
+            }
+        )
 
     # Build deals: ~32 total across 6 stages
     # 8-10 Won in past 12 months; 3-4 Lost; 4-5 late; close dates spread
     stage_plan = (
-        ["new"] * 6 +
-        ["qualified"] * 5 +
-        ["proposal"] * 5 +
-        ["negotiation"] * 4 +
-        ["won"] * 9 +
-        ["lost"] * 3
+        ["new"] * 6
+        + ["qualified"] * 5
+        + ["proposal"] * 5
+        + ["negotiation"] * 4
+        + ["won"] * 9
+        + ["lost"] * 3
     )
 
     deals = []
@@ -89,19 +100,21 @@ def generate(now: datetime, seed: int = 42) -> dict[str, Any]:
         created_offset = rng.randint(60, 365)
         created_at = now - timedelta(days=created_offset)
 
-        deals.append({
-            "name": name,
-            "org_idx": org_idx,
-            "contact_idx": contact_idx,
-            "stage": stage,
-            "value": float(value),
-            "probability": prob,
-            "probability_overridden": overridden,
-            "expected_close_date": close_date,
-            "pipeline_position": None,
-            "created_at": created_at,
-            "updated_at": created_at,
-        })
+        deals.append(
+            {
+                "name": name,
+                "org_idx": org_idx,
+                "contact_idx": contact_idx,
+                "stage": stage,
+                "value": float(value),
+                "probability": prob,
+                "probability_overridden": overridden,
+                "expected_close_date": close_date,
+                "pipeline_position": None,
+                "created_at": created_at,
+                "updated_at": created_at,
+            }
+        )
 
         # Stage changes: build history from "new" to current stage
         stage_path = ["new", "qualified", "proposal", "negotiation", "won", "lost"]
@@ -111,17 +124,19 @@ def generate(now: datetime, seed: int = 42) -> dict[str, Any]:
             path = ["new", "qualified", "proposal", "negotiation", "won"]
         else:
             idx = stage_path.index(stage)
-            path = stage_path[:idx + 1]
+            path = stage_path[: idx + 1]
 
         for j in range(len(path) - 1):
             days_back = created_offset - j * 10 - rng.randint(1, 5)
             sc_at = now - timedelta(days=max(1, days_back))
-            stage_changes.append({
-                "deal_idx": i,
-                "from_stage": path[j],
-                "to_stage": path[j + 1],
-                "changed_at": sc_at,
-            })
+            stage_changes.append(
+                {
+                    "deal_idx": i,
+                    "from_stage": path[j],
+                    "to_stage": path[j + 1],
+                    "changed_at": sc_at,
+                }
+            )
 
     # Contact activities: 45 total
     contact_activities = []
@@ -150,14 +165,16 @@ def generate(now: datetime, seed: int = 42) -> dict[str, Any]:
             follow_up_date = today - timedelta(days=rng.randint(5, 30))
             follow_up_done = True
 
-        contact_activities.append({
-            "contact_idx": contact_idx,
-            "type": act_type,
-            "description": note,
-            "occurred_at": occurred_at,
-            "follow_up_date": follow_up_date,
-            "follow_up_done": follow_up_done,
-        })
+        contact_activities.append(
+            {
+                "contact_idx": contact_idx,
+                "type": act_type,
+                "description": note,
+                "occurred_at": occurred_at,
+                "follow_up_date": follow_up_date,
+                "follow_up_done": follow_up_done,
+            }
+        )
 
     # Deal activities: 45 total
     deal_activities = []
@@ -180,14 +197,16 @@ def generate(now: datetime, seed: int = 42) -> dict[str, Any]:
             follow_up_date = today - timedelta(days=rng.randint(5, 30))
             follow_up_done = True
 
-        deal_activities.append({
-            "deal_idx": deal_idx,
-            "type": act_type,
-            "description": note,
-            "occurred_at": occurred_at,
-            "follow_up_date": follow_up_date,
-            "follow_up_done": follow_up_done,
-        })
+        deal_activities.append(
+            {
+                "deal_idx": deal_idx,
+                "type": act_type,
+                "description": note,
+                "occurred_at": occurred_at,
+                "follow_up_date": follow_up_date,
+                "follow_up_done": follow_up_done,
+            }
+        )
 
     return {
         "organizations": orgs,
@@ -200,9 +219,16 @@ def generate(now: datetime, seed: int = 42) -> dict[str, Any]:
 
 
 def load(data: dict[str, Any]) -> None:
-    from app.core.db import get_connection
-    from app.tables import organizations, contacts, deals, stage_changes, contact_activities, deal_activities
     from app.core.clock import now as clock_now
+    from app.core.db import get_connection
+    from app.tables import (
+        contact_activities,
+        contacts,
+        deal_activities,
+        deals,
+        organizations,
+        stage_changes,
+    )
 
     ts = clock_now().replace(tzinfo=None)
 
@@ -246,7 +272,7 @@ def load(data: dict[str, Any]) -> None:
             org_id = org_ids[d["org_idx"]] if d.get("org_idx") is not None else None
             contact_id = contact_ids[d["contact_idx"]] if d.get("contact_idx") is not None else None
             created_at = d.get("created_at", ts)
-            if hasattr(created_at, 'replace'):
+            if hasattr(created_at, "replace"):
                 created_at = created_at.replace(tzinfo=None)
             r = conn.execute(
                 deals.insert().values(
@@ -269,7 +295,7 @@ def load(data: dict[str, Any]) -> None:
         for sc in data["stage_changes"]:
             deal_id = deal_ids[sc["deal_idx"]]
             changed_at = sc["changed_at"]
-            if hasattr(changed_at, 'replace'):
+            if hasattr(changed_at, "replace"):
                 changed_at = changed_at.replace(tzinfo=None)
             conn.execute(
                 stage_changes.insert().values(
@@ -284,7 +310,7 @@ def load(data: dict[str, Any]) -> None:
         for ca in data["contact_activities"]:
             contact_id = contact_ids[ca["contact_idx"]]
             occurred_at = ca["occurred_at"]
-            if hasattr(occurred_at, 'replace'):
+            if hasattr(occurred_at, "replace"):
                 occurred_at = occurred_at.replace(tzinfo=None)
             conn.execute(
                 contact_activities.insert().values(
@@ -303,7 +329,7 @@ def load(data: dict[str, Any]) -> None:
         for da in data["deal_activities"]:
             deal_id = deal_ids[da["deal_idx"]]
             occurred_at = da["occurred_at"]
-            if hasattr(occurred_at, 'replace'):
+            if hasattr(occurred_at, "replace"):
                 occurred_at = occurred_at.replace(tzinfo=None)
             conn.execute(
                 deal_activities.insert().values(
@@ -320,10 +346,18 @@ def load(data: dict[str, Any]) -> None:
 
 
 def reset() -> None:
-    from app.core.db import get_connection
-    from app.tables import organizations, contacts, deals, contact_activities, deal_activities, stage_changes as sc_table
     from sqlalchemy import delete
+
     from app.core.clock import now as clock_now
+    from app.core.db import get_connection
+    from app.tables import (
+        contact_activities,
+        contacts,
+        deal_activities,
+        deals,
+        organizations,
+    )
+    from app.tables import stage_changes as sc_table
 
     with get_connection() as conn:
         conn.execute(delete(sc_table))

@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+
 from app.core.db import get_connection
 from app.dashboard import service
 

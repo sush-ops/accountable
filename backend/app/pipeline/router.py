@@ -1,9 +1,10 @@
 from fastapi import APIRouter
-from sqlalchemy import select, func
-from app.core.db import get_connection
-from app.tables import deals, contacts
-from app.deals.stages import expected_revenue as calc_er
+from sqlalchemy import select
+
 from app.core.clock import today as get_today
+from app.core.db import get_connection
+from app.deals.stages import expected_revenue as calc_er
+from app.tables import deals
 
 router = APIRouter(prefix="/api/pipeline", tags=["pipeline"])
 
@@ -17,6 +18,7 @@ def get_pipeline():
         # Quarter start
         qm = ((today.month - 1) // 3) * 3 + 1
         import datetime
+
         q_start = str(datetime.date(today.year, qm, 1))
 
         all_deals = conn.execute(
@@ -55,7 +57,9 @@ def get_pipeline():
                 "value": d.value,
                 "probability": d.probability,
                 "probability_overridden": d.probability_overridden,
-                "expected_close_date": str(d.expected_close_date) if d.expected_close_date else None,
+                "expected_close_date": str(d.expected_close_date)
+                if d.expected_close_date
+                else None,
                 "pipeline_position": d.pipeline_position,
                 "contact_id": d.contact_id,
                 "organization_id": d.organization_id,
@@ -76,8 +80,9 @@ def get_pipeline():
         open_er = 0
         late_count = 0
 
-        from app.deals.stages import is_late
         import datetime as dt
+
+        from app.deals.stages import is_late
 
         for stage in STAGE_ORDER:
             cards = sorted(columns[stage], key=sort_key)
@@ -98,13 +103,15 @@ def get_pipeline():
                 if card["is_late"] and stage not in ("won", "lost"):
                     late_count += 1
 
-            result_columns.append({
-                "stage": stage,
-                "count": len(cards),
-                "value": col_value,
-                "expected_revenue": col_er,
-                "cards": cards,
-            })
+            result_columns.append(
+                {
+                    "stage": stage,
+                    "count": len(cards),
+                    "value": col_value,
+                    "expected_revenue": col_er,
+                    "cards": cards,
+                }
+            )
 
         return {
             "columns": result_columns,

@@ -38,24 +38,46 @@ export default function ContactPage() {
       />
 
       <Panel>
-        <dl style={{ display: 'grid', gridTemplateColumns: '160px 1fr', rowGap: 12, columnGap: 16 }}>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Status</dt>
-          <dd style={{ margin: 0 }}><StatusPill status={contact.status} /></dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Email</dt>
+        <dl
+          style={{ display: 'grid', gridTemplateColumns: '160px 1fr', rowGap: 12, columnGap: 16 }}
+        >
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Status
+          </dt>
           <dd style={{ margin: 0 }}>
-            {contact.email
-              ? <a href={`mailto:${contact.email}`} style={{ color: 'var(--color-primary-dark)' }}>{contact.email}</a>
-              : '—'}
+            <StatusPill status={contact.status} />
           </dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Phone</dt>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Email
+          </dt>
+          <dd style={{ margin: 0 }}>
+            {contact.email ? (
+              <a href={`mailto:${contact.email}`} style={{ color: 'var(--color-primary-dark)' }}>
+                {contact.email}
+              </a>
+            ) : (
+              '—'
+            )}
+          </dd>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Phone
+          </dt>
           <dd style={{ margin: 0 }}>{contact.phone ?? '—'}</dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Organization</dt>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Organization
+          </dt>
           <dd style={{ margin: 0 }}>{contact.organization_name ?? '—'}</dd>
-          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Created</dt>
+          <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>
+            Created
+          </dt>
           <dd style={{ margin: 0 }}>{formatDate(contact.created_at)}</dd>
           {contact.notes && (
             <>
-              <dt style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}>Notes</dt>
+              <dt
+                style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'rgba(7,59,76,0.6)' }}
+              >
+                Notes
+              </dt>
               <dd style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{contact.notes}</dd>
             </>
           )}

@@ -6,15 +6,18 @@ interface SkeletonProps {
 
 export function Skeleton({ width = '100%', height = 20, style }: SkeletonProps) {
   return (
-    <div style={{
-      width,
-      height,
-      background: 'linear-gradient(90deg, rgba(7,59,76,0.06) 25%, rgba(7,59,76,0.1) 50%, rgba(7,59,76,0.06) 75%)',
-      backgroundSize: '200% 100%',
-      borderRadius: 'var(--radius-sm)',
-      animation: 'skeleton-pulse 1.5s ease infinite',
-      ...style,
-    }} />
+    <div
+      style={{
+        width,
+        height,
+        background:
+          'linear-gradient(90deg, rgba(7,59,76,0.06) 25%, rgba(7,59,76,0.1) 50%, rgba(7,59,76,0.06) 75%)',
+        backgroundSize: '200% 100%',
+        borderRadius: 'var(--radius-sm)',
+        animation: 'skeleton-pulse 1.5s ease infinite',
+        ...style,
+      }}
+    />
   )
 }
 

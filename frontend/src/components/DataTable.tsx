@@ -1,7 +1,11 @@
 import React, { useState } from 'react'
 import {
-  useReactTable, getCoreRowModel, getSortedRowModel,
-  flexRender, type ColumnDef, type SortingState,
+  useReactTable,
+  getCoreRowModel,
+  getSortedRowModel,
+  flexRender,
+  type ColumnDef,
+  type SortingState,
 } from '@tanstack/react-table'
 import { ChevronUp, ChevronDown, Pencil, Trash2 } from 'lucide-react'
 import { filterBySearch } from '@/lib/search'
@@ -11,6 +15,7 @@ import { Button } from './Button'
 
 interface DataTableProps<T> {
   data: T[]
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: ColumnDef<T, any>[]
   isLoading?: boolean
   searchQuery?: string
@@ -49,26 +54,33 @@ export function DataTable<T>({
 
   return (
     <div>
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 'var(--space-2)',
-        marginBottom: 'var(--space-3)',
-        fontSize: 'var(--text-sm)',
-        color: 'rgba(7,59,76,0.6)',
-      }}>
-        {searchQuery
-          ? <span>Showing {filtered.length} of {data.length}</span>
-          : <span>{data.length} record{data.length !== 1 ? 's' : ''}</span>
-        }
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 'var(--space-2)',
+          marginBottom: 'var(--space-3)',
+          fontSize: 'var(--text-sm)',
+          color: 'rgba(7,59,76,0.6)',
+        }}
+      >
+        {searchQuery ? (
+          <span>
+            Showing {filtered.length} of {data.length}
+          </span>
+        ) : (
+          <span>
+            {data.length} record{data.length !== 1 ? 's' : ''}
+          </span>
+        )}
       </div>
 
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--text-sm)' }}>
           <thead>
-            {table.getHeaderGroups().map(hg => (
+            {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id} style={{ borderBottom: '1px solid rgba(7,59,76,0.1)' }}>
-                {hg.headers.map(header => (
+                {hg.headers.map((header) => (
                   <th
                     key={header.id}
                     onClick={header.column.getToggleSortingHandler()}
@@ -106,7 +118,7 @@ export function DataTable<T>({
                 </td>
               </tr>
             ) : (
-              table.getRowModel().rows.map(row => (
+              table.getRowModel().rows.map((row) => (
                 <tr
                   key={row.id}
                   onClick={() => onRowClick?.(row.original)}
@@ -115,10 +127,16 @@ export function DataTable<T>({
                     cursor: onRowClick ? 'pointer' : 'default',
                     transition: 'background 0.1s',
                   }}
-                  onMouseEnter={e => { if (onRowClick) (e.currentTarget as HTMLTableRowElement).style.background = 'rgba(7,59,76,0.03)' }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLTableRowElement).style.background = '' }}
+                  onMouseEnter={(e) => {
+                    if (onRowClick)
+                      (e.currentTarget as HTMLTableRowElement).style.background =
+                        'rgba(7,59,76,0.03)'
+                  }}
+                  onMouseLeave={(e) => {
+                    ;(e.currentTarget as HTMLTableRowElement).style.background = ''
+                  }}
                 >
-                  {row.getVisibleCells().map(cell => (
+                  {row.getVisibleCells().map((cell) => (
                     <td key={cell.id} style={{ padding: '12px', verticalAlign: 'middle' }}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
@@ -126,13 +144,16 @@ export function DataTable<T>({
                   {(onEdit || onDelete) && (
                     <td
                       style={{ padding: '8px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}
-                      onClick={e => e.stopPropagation()}
+                      onClick={(e) => e.stopPropagation()}
                     >
                       {onEdit && (
                         <Button
                           variant="icon"
                           size="sm"
-                          onClick={e => { e.stopPropagation(); onEdit(row.original) }}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onEdit(row.original)
+                          }}
                           aria-label="Edit"
                         >
                           <Pencil size={14} />
@@ -142,7 +163,10 @@ export function DataTable<T>({
                         <Button
                           variant="icon"
                           size="sm"
-                          onClick={e => { e.stopPropagation(); onDelete(row.original) }}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onDelete(row.original)
+                          }}
                           aria-label="Delete"
                           style={{ color: 'var(--color-alert)' }}
                         >

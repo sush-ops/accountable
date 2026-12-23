@@ -3,7 +3,11 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { createColumnHelper } from '@tanstack/react-table'
 import { DataTable } from './DataTable'
 
-interface Row { id: number; name: string; value: number }
+interface Row {
+  id: number
+  name: string
+  value: number
+}
 const col = createColumnHelper<Row>()
 const columns = [
   col.accessor('name', { header: 'Name' }),

@@ -38,7 +38,9 @@ describe('DealForm', () => {
 
   it('fills probability when stage changes', async () => {
     render(<DealForm open onClose={vi.fn()} onSubmit={vi.fn()} />, { wrapper })
-    const stageSelect = screen.getAllByRole('combobox').find(el => (el as HTMLSelectElement).value === 'new')!
+    const stageSelect = screen
+      .getAllByRole('combobox')
+      .find((el) => (el as HTMLSelectElement).value === 'new')!
     fireEvent.change(stageSelect, { target: { value: 'proposal' } })
     await waitFor(() => {
       const probInput = screen.getByDisplayValue('50')
@@ -48,7 +50,9 @@ describe('DealForm', () => {
 
   it('locks probability at 100 for Won stage', async () => {
     render(<DealForm open onClose={vi.fn()} onSubmit={vi.fn()} />, { wrapper })
-    const stageSelect = screen.getAllByRole('combobox').find(el => (el as HTMLSelectElement).value === 'new')!
+    const stageSelect = screen
+      .getAllByRole('combobox')
+      .find((el) => (el as HTMLSelectElement).value === 'new')!
     fireEvent.change(stageSelect, { target: { value: 'won' } })
     await waitFor(() => {
       const probInput = screen.getByDisplayValue('100') as HTMLInputElement
@@ -58,7 +62,9 @@ describe('DealForm', () => {
 
   it('fills today as close date when Won is selected', async () => {
     render(<DealForm open onClose={vi.fn()} onSubmit={vi.fn()} />, { wrapper })
-    const stageSelect = screen.getAllByRole('combobox').find(el => (el as HTMLSelectElement).value === 'new')!
+    const stageSelect = screen
+      .getAllByRole('combobox')
+      .find((el) => (el as HTMLSelectElement).value === 'new')!
     fireEvent.change(stageSelect, { target: { value: 'won' } })
     await waitFor(() => {
       const dateInput = screen.getByDisplayValue('2026-06-15') as HTMLInputElement
@@ -69,9 +75,11 @@ describe('DealForm', () => {
   it('groups org contacts first in picker when org selected', async () => {
     render(<DealForm open onClose={vi.fn()} onSubmit={vi.fn()} />, { wrapper })
     // Select org 1 (Acme Corp) — Alice belongs to org 1, Bob to org 2
-    const orgSelect = screen.getAllByRole('combobox').find(el =>
-      Array.from((el as HTMLSelectElement).options).some(o => o.text === 'Acme Corp')
-    )!
+    const orgSelect = screen
+      .getAllByRole('combobox')
+      .find((el) =>
+        Array.from((el as HTMLSelectElement).options).some((o) => o.text === 'Acme Corp'),
+      )!
     fireEvent.change(orgSelect, { target: { value: '1' } })
     await waitFor(() => {
       const groups = screen.getAllByRole('group')

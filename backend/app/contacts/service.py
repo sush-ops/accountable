@@ -1,25 +1,28 @@
 from typing import Optional
+
 from fastapi import HTTPException
-from sqlalchemy import select, delete
+from sqlalchemy import delete, select
 from sqlalchemy.engine import Connection
-from app.tables import contacts, organizations, contact_activities
+
 from app.contacts.schemas import ContactCreate, ContactUpdate
 from app.core.clock import now
+from app.tables import contact_activities, contacts, organizations
 
 
 def _row_to_dict(row) -> dict:
     return dict(row._mapping)
 
 
-def list_contacts(conn: Connection, search: Optional[str] = None,
-                  status: Optional[str] = None,
-                  sort: str = "name", order: str = "asc") -> list[dict]:
+def list_contacts(
+    conn: Connection,
+    search: Optional[str] = None,
+    status: Optional[str] = None,
+    sort: str = "name",
+    order: str = "asc",
+) -> list[dict]:
     q = select(contacts)
     if search:
-        q = q.where(
-            contacts.c.name.ilike(f"%{search}%") |
-            contacts.c.email.ilike(f"%{search}%")
-        )
+        q = q.where(contacts.c.name.ilike(f"%{search}%") | contacts.c.email.ilike(f"%{search}%"))
     if status:
         q = q.where(contacts.c.status == status)
     col = getattr(contacts.c, sort, contacts.c.name)
@@ -46,10 +49,7 @@ def get_contact(conn: Connection, contact_id: int) -> dict:
         .where(contact_activities.c.contact_id == contact_id)
         .order_by(contact_activities.c.occurred_at.desc(), contact_activities.c.id.desc())
     ).fetchall()
-    contact["timeline"] = [
-        {**_row_to_dict(a), "kind": "activity"}
-        for a in acts
-    ]
+    contact["timeline"] = [{**_row_to_dict(a), "kind": "activity"} for a in acts]
     return contact
 
 
@@ -59,7 +59,9 @@ def create_contact(conn: Connection, data: ContactCreate) -> dict:
             select(organizations.c.id).where(organizations.c.id == data.organization_id)
         ).first()
         if exists is None:
-            raise HTTPException(status_code=422, detail={"organization_id": "Organization not found"})
+            raise HTTPException(
+                status_code=422, detail={"organization_id": "Organization not found"}
+            )
 
     ts = now().replace(tzinfo=None)
     result = conn.execute(
@@ -87,7 +89,9 @@ def update_contact(conn: Connection, contact_id: int, data: ContactUpdate) -> di
             select(organizations.c.id).where(organizations.c.id == data.organization_id)
         ).first()
         if exists is None:
-            raise HTTPException(status_code=422, detail={"organization_id": "Organization not found"})
+            raise HTTPException(
+                status_code=422, detail={"organization_id": "Organization not found"}
+            )
 
     conn.execute(
         contacts.update()

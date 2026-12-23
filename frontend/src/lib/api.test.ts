@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { api, ApiError } from './api'
+import { api } from './api'
 
 beforeEach(() => {
   vi.restoreAllMocks()
@@ -7,11 +7,14 @@ beforeEach(() => {
 
 describe('api', () => {
   it('throws ApiError with field errors on 422', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-      ok: false,
-      status: 422,
-      json: () => Promise.resolve({ errors: { name: 'required' } }),
-    }))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 422,
+        json: () => Promise.resolve({ errors: { name: 'required' } }),
+      }),
+    )
 
     await expect(api.get('/api/test')).rejects.toMatchObject({
       status: 422,
@@ -28,11 +31,14 @@ describe('api', () => {
   })
 
   it('throws ApiError on 503', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-      ok: false,
-      status: 503,
-      json: () => Promise.resolve({ detail: 'Service Unavailable' }),
-    }))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 503,
+        json: () => Promise.resolve({ detail: 'Service Unavailable' }),
+      }),
+    )
 
     await expect(api.get('/api/test')).rejects.toMatchObject({
       status: 503,

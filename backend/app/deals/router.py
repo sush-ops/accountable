@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Query
 from typing import Optional
+
+from fastapi import APIRouter, Query
+
 from app.core.db import get_connection
 from app.deals import service
-from app.deals.schemas import DealCreate, DealUpdate, StageChange, PositionChange
+from app.deals.schemas import DealCreate, DealUpdate, PositionChange, StageChange
 
 router = APIRouter(prefix="/api/deals", tags=["deals"])
 

@@ -12,7 +12,9 @@ def test_crud_organization(client):
     assert r.json()["name"] == "Acme Corp"
 
     # Update
-    r = client.put(f"/api/organizations/{org_id}", json={"name": "Acme Updated", "industry": "SaaS"})
+    r = client.put(
+        f"/api/organizations/{org_id}", json={"name": "Acme Updated", "industry": "SaaS"}
+    )
     assert r.status_code == 200
     assert r.json()["name"] == "Acme Updated"
 
@@ -37,9 +39,9 @@ def test_org_404(client):
 
 def test_delete_org_409_with_links(client):
     org = client.post("/api/organizations", json={"name": "LinkedOrg"}).json()
-    client.post("/api/contacts", json={
-        "name": "John", "organization_id": org["id"], "status": "lead"
-    })
+    client.post(
+        "/api/contacts", json={"name": "John", "organization_id": org["id"], "status": "lead"}
+    )
     r = client.delete(f"/api/organizations/{org['id']}")
     assert r.status_code == 409
     body = r.json()["detail"]
@@ -49,22 +51,24 @@ def test_delete_org_409_with_links(client):
 
 def test_delete_org_409_with_deals(client):
     org = client.post("/api/organizations", json={"name": "DealOrg"}).json()
-    client.post("/api/deals", json={
-        "name": "Deal1", "organization_id": org["id"], "value": 1000, "stage": "new"
-    })
+    client.post(
+        "/api/deals",
+        json={"name": "Deal1", "organization_id": org["id"], "value": 1000, "stage": "new"},
+    )
     r = client.delete(f"/api/organizations/{org['id']}")
     assert r.status_code == 409
 
 
 def test_contacts_and_deals_kept_after_org_delete(client):
     org = client.post("/api/organizations", json={"name": "TempOrg"}).json()
-    contact = client.post("/api/contacts", json={
-        "name": "Jane", "organization_id": org["id"], "status": "lead"
-    }).json()
+    contact = client.post(
+        "/api/contacts", json={"name": "Jane", "organization_id": org["id"], "status": "lead"}
+    ).json()
     # Unlink contact from org first, then delete
-    client.put(f"/api/contacts/{contact['id']}", json={
-        "name": "Jane", "organization_id": None, "status": "lead"
-    })
+    client.put(
+        f"/api/contacts/{contact['id']}",
+        json={"name": "Jane", "organization_id": None, "status": "lead"},
+    )
     client.delete(f"/api/organizations/{org['id']}")
     r = client.get(f"/api/contacts/{contact['id']}")
     assert r.status_code == 200

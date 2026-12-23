@@ -1,9 +1,10 @@
+import datetime
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from app.core.clock import now, today
-import datetime
 
+from app.core.clock import now, today
 
 STAGES = [
     {"key": "new", "label": "New", "probability": 10},
@@ -21,15 +22,17 @@ def _quarter_start(d: datetime.date) -> str:
 
 
 def _startup() -> None:
+    from sqlalchemy import select
+
     from app.core.db import create_tables, get_connection
     from app.tables import organizations
-    from sqlalchemy import select
 
     create_tables()
     with get_connection() as conn:
         row = conn.execute(select(organizations.c.id).limit(1)).first()
         if row is None:
-            from app.seed.generate import load, generate
+            from app.seed.generate import generate, load
+
             load(generate(now()))
 
 
@@ -46,6 +49,7 @@ def create_app() -> FastAPI:
     @application.exception_handler(422)
     async def validation_exception_handler(request: Request, exc):
         from fastapi.exceptions import RequestValidationError
+
         if isinstance(exc, RequestValidationError):
             errors = {}
             for err in exc.errors():
@@ -64,12 +68,12 @@ def create_app() -> FastAPI:
             "quarter_start": _quarter_start(t),
         }
 
-    from app.organizations.router import router as org_router
-    from app.contacts.router import router as contact_router
-    from app.deals.router import router as deal_router
     from app.activities.router import router as activity_router
-    from app.pipeline.router import router as pipeline_router
+    from app.contacts.router import router as contact_router
     from app.dashboard.router import router as dashboard_router
+    from app.deals.router import router as deal_router
+    from app.organizations.router import router as org_router
+    from app.pipeline.router import router as pipeline_router
 
     application.include_router(org_router)
     application.include_router(contact_router)
@@ -80,6 +84,7 @@ def create_app() -> FastAPI:
 
     if cfg_module.settings.accountable_test:
         from app.testing import router as test_router
+
         application.include_router(test_router)
 
     return application

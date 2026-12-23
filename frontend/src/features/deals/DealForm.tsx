@@ -1,5 +1,5 @@
 import React from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Field, inputStyle } from '@/components/Field'
@@ -35,7 +35,15 @@ interface DealFormProps {
   fieldErrors?: Record<string, string>
 }
 
-export function DealForm({ open, onClose, onSubmit, initial, initialStage, isPending, fieldErrors }: DealFormProps) {
+export function DealForm({
+  open,
+  onClose,
+  onSubmit,
+  initial,
+  initialStage,
+  isPending,
+  fieldErrors,
+}: DealFormProps) {
   const { data: orgs = [] } = useOrganizations()
   const { data: allContacts = [] } = useContacts()
   const today = useToday()
@@ -45,7 +53,14 @@ export function DealForm({ open, onClose, onSubmit, initial, initialStage, isPen
     ? initial.probability
     : defaultProbability(defaultStage)
 
-  const { register, handleSubmit, watch, setValue, control, formState: { errors }, reset } = useForm<FormValues>({
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    formState: { errors },
+    reset,
+  } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       name: initial?.name ?? '',
@@ -66,7 +81,9 @@ export function DealForm({ open, onClose, onSubmit, initial, initialStage, isPen
         name: initial?.name ?? '',
         value: initial?.value ?? 0,
         stage: defaultStage,
-        probability: initial?.probability_overridden ? initial.probability : defaultProbability(defaultStage),
+        probability: initial?.probability_overridden
+          ? initial.probability
+          : defaultProbability(defaultStage),
         probability_overridden: initial?.probability_overridden ?? false,
         expected_close_date: initial?.expected_close_date ?? '',
         organization_id: initial?.organization_id != null ? String(initial.organization_id) : '',
@@ -78,7 +95,6 @@ export function DealForm({ open, onClose, onSubmit, initial, initialStage, isPen
 
   const watchedStage = watch('stage') as DealStage
   const watchedOrgId = watch('organization_id')
-  const watchedProb = watch('probability')
   const isClosedStage = watchedStage === 'won' || watchedStage === 'lost'
 
   // Auto-fill probability when stage changes (unless overridden)
@@ -102,8 +118,8 @@ export function DealForm({ open, onClose, onSubmit, initial, initialStage, isPen
   const orgId = watchedOrgId ? Number(watchedOrgId) : null
   const sortedContacts = orgId
     ? [
-        ...allContacts.filter(c => c.organization_id === orgId),
-        ...allContacts.filter(c => c.organization_id !== orgId),
+        ...allContacts.filter((c) => c.organization_id === orgId),
+        ...allContacts.filter((c) => c.organization_id !== orgId),
       ]
     : allContacts
 
@@ -134,18 +150,29 @@ export function DealForm({ open, onClose, onSubmit, initial, initialStage, isPen
           </Field>
           <Field label="Stage" required error={errors.stage?.message}>
             <select {...register('stage')} onChange={handleStageChange} style={inputStyle}>
-              {STAGE_ORDER.map(s => (
-                <option key={s} value={s}>{STAGE_LABELS[s]}</option>
+              {STAGE_ORDER.map((s) => (
+                <option key={s} value={s}>
+                  {STAGE_LABELS[s]}
+                </option>
               ))}
             </select>
           </Field>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
-          <Field label={`Probability (%)${isClosedStage ? '' : ''}`} error={errors.probability?.message}>
+          <Field
+            label={`Probability (%)${isClosedStage ? '' : ''}`}
+            error={errors.probability?.message}
+          >
             <input
               {...register('probability')}
-              type="number" min="0" max="100" step="1"
-              style={{ ...inputStyle, background: isClosedStage ? 'rgba(7,59,76,0.05)' : undefined }}
+              type="number"
+              min="0"
+              max="100"
+              step="1"
+              style={{
+                ...inputStyle,
+                background: isClosedStage ? 'rgba(7,59,76,0.05)' : undefined,
+              }}
               disabled={isClosedStage}
               onChange={handleProbChange}
             />
@@ -157,32 +184,51 @@ export function DealForm({ open, onClose, onSubmit, initial, initialStage, isPen
         <Field label="Organization" error={errors.organization_id?.message}>
           <select {...register('organization_id')} style={inputStyle}>
             <option value="">— none —</option>
-            {orgs.map(o => <option key={o.id} value={String(o.id)}>{o.name}</option>)}
+            {orgs.map((o) => (
+              <option key={o.id} value={String(o.id)}>
+                {o.name}
+              </option>
+            ))}
           </select>
         </Field>
         <Field label="Contact" error={errors.contact_id?.message}>
           <select {...register('contact_id')} style={inputStyle}>
             <option value="">— none —</option>
-            {orgId && sortedContacts.some(c => c.organization_id === orgId) && (
+            {orgId && sortedContacts.some((c) => c.organization_id === orgId) && (
               <optgroup label="This organization">
-                {sortedContacts.filter(c => c.organization_id === orgId).map(c => (
-                  <option key={c.id} value={String(c.id)}>{c.name}</option>
-                ))}
+                {sortedContacts
+                  .filter((c) => c.organization_id === orgId)
+                  .map((c) => (
+                    <option key={c.id} value={String(c.id)}>
+                      {c.name}
+                    </option>
+                  ))}
               </optgroup>
             )}
             <optgroup label={orgId ? 'Other contacts' : 'All contacts'}>
-              {sortedContacts.filter(c => !orgId || c.organization_id !== orgId).map(c => (
-                <option key={c.id} value={String(c.id)}>{c.name}</option>
-              ))}
+              {sortedContacts
+                .filter((c) => !orgId || c.organization_id !== orgId)
+                .map((c) => (
+                  <option key={c.id} value={String(c.id)}>
+                    {c.name}
+                  </option>
+                ))}
             </optgroup>
           </select>
         </Field>
         <Field label="Notes" error={errors.notes?.message}>
-          <textarea {...register('notes')} style={{ ...inputStyle, minHeight: 72, resize: 'vertical' }} />
+          <textarea
+            {...register('notes')}
+            style={{ ...inputStyle, minHeight: 72, resize: 'vertical' }}
+          />
         </Field>
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--space-2)' }}>
-          <Button type="button" variant="ghost" onClick={onClose} disabled={isPending}>Cancel</Button>
-          <Button type="submit" disabled={isPending}>{isPending ? 'Saving…' : 'Save'}</Button>
+          <Button type="button" variant="ghost" onClick={onClose} disabled={isPending}>
+            Cancel
+          </Button>
+          <Button type="submit" disabled={isPending}>
+            {isPending ? 'Saving…' : 'Save'}
+          </Button>
         </div>
       </form>
     </Dialog>

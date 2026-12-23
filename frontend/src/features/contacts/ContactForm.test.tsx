@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ContactForm } from './ContactForm'
@@ -33,7 +33,9 @@ describe('ContactForm', () => {
   it('validates email format', async () => {
     render(<ContactForm open onClose={vi.fn()} onSubmit={vi.fn()} />, { wrapper })
     fireEvent.change(screen.getByPlaceholderText('Jane Smith'), { target: { value: 'Test User' } })
-    fireEvent.change(screen.getByPlaceholderText('jane@example.com'), { target: { value: 'not-an-email' } })
+    fireEvent.change(screen.getByPlaceholderText('jane@example.com'), {
+      target: { value: 'not-an-email' },
+    })
     fireEvent.click(screen.getByText('Save'))
     await waitFor(() => {
       expect(screen.getByText('Invalid email')).toBeTruthy()
@@ -47,16 +49,22 @@ describe('ContactForm', () => {
     fireEvent.click(screen.getByText('Save'))
     await waitFor(() => {
       expect(onSubmit).toHaveBeenCalledWith(
-        expect.objectContaining({ name: 'John Doe', status: 'lead' })
+        expect.objectContaining({ name: 'John Doe', status: 'lead' }),
       )
     })
   })
 
   it('populates form when editing existing contact', () => {
     const contact = {
-      id: 5, name: 'Jane Smith', email: 'jane@example.com', phone: null,
-      status: 'qualified' as const, organization_id: 1, organization_name: 'Acme Corp',
-      notes: null, created_at: '2026-01-01',
+      id: 5,
+      name: 'Jane Smith',
+      email: 'jane@example.com',
+      phone: null,
+      status: 'qualified' as const,
+      organization_id: 1,
+      organization_name: 'Acme Corp',
+      notes: null,
+      created_at: '2026-01-01',
     }
     render(<ContactForm open onClose={vi.fn()} onSubmit={vi.fn()} initial={contact} />, { wrapper })
     expect((screen.getByDisplayValue('Jane Smith') as HTMLInputElement).value).toBe('Jane Smith')

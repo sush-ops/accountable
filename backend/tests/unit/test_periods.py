@@ -1,5 +1,6 @@
 from datetime import date, timedelta
-from app.dashboard.periods import overdue_range, upcoming_range, is_overdue, is_upcoming
+
+from app.dashboard.periods import is_overdue, is_upcoming, overdue_range, upcoming_range
 
 
 def test_today_in_upcoming_not_overdue():

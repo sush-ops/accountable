@@ -1,6 +1,7 @@
+from datetime import date, datetime
+from typing import Literal, Optional
+
 from pydantic import BaseModel, model_validator
-from typing import Optional, Literal
-from datetime import datetime, date
 
 
 class ActivityBase(BaseModel):

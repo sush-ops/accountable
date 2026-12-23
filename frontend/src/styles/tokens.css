@@ -1,22 +1,22 @@
 :root {
-  --color-primary: #06D6A0;
-  --color-primary-dark: #04A07A;
-  --color-secondary: #FFC145;
-  --color-secondary-dark: #B8860B;
-  --color-tertiary: #F78C6B;
-  --color-info: #118AB2;
-  --color-alert: #EF476F;
-  --color-ink: #073B4C;
-  --color-mist: #CDD8DB;
-  --color-bg: #F0F4F5;
-  --color-surface: #FFFFFF;
+  --color-primary: #06d6a0;
+  --color-primary-dark: #04a07a;
+  --color-secondary: #ffc145;
+  --color-secondary-dark: #b8860b;
+  --color-tertiary: #f78c6b;
+  --color-info: #118ab2;
+  --color-alert: #ef476f;
+  --color-ink: #073b4c;
+  --color-mist: #cdd8db;
+  --color-bg: #f0f4f5;
+  --color-surface: #ffffff;
 
   /* Stage tints */
-  --stage-new: #118AB2;
-  --stage-qualified: #06D6A0;
-  --stage-proposal: #FFC145;
-  --stage-negotiation: #F78C6B;
-  --stage-won: #04A07A;
+  --stage-new: #118ab2;
+  --stage-qualified: #06d6a0;
+  --stage-proposal: #ffc145;
+  --stage-negotiation: #f78c6b;
+  --stage-won: #04a07a;
   --stage-lost: #9aadb4;
 
   /* Stage tint backgrounds */

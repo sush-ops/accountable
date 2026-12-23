@@ -1,6 +1,7 @@
+from datetime import date, datetime
+from typing import Literal, Optional
+
 from pydantic import BaseModel
-from typing import Optional, Literal
-from datetime import datetime, date
 
 STAGE_KEYS = Literal["new", "qualified", "proposal", "negotiation", "won", "lost"]
 

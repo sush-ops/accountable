@@ -1,8 +1,10 @@
-from datetime import date, timedelta
-from sqlalchemy import select, func
+from datetime import timedelta
+
+from sqlalchemy import func, select
 from sqlalchemy.engine import Connection
-from app.tables import deals, contact_activities, deal_activities, stage_changes
+
 from app.core.clock import today as get_today
+from app.tables import contact_activities, deal_activities, deals, stage_changes
 
 
 def get_dashboard(conn: Connection) -> dict:
@@ -51,8 +53,9 @@ def get_dashboard(conn: Connection) -> dict:
 
     # pipeline_by_stage (open only)
     open_deals = conn.execute(
-        select(deals.c.stage, deals.c.value, deals.c.probability)
-        .where(deals.c.stage.notin_(["won", "lost"]))
+        select(deals.c.stage, deals.c.value, deals.c.probability).where(
+            deals.c.stage.notin_(["won", "lost"])
+        )
     ).fetchall()
 
     stage_map: dict[str, list] = {s: [] for s in ["new", "qualified", "proposal", "negotiation"]}
@@ -101,29 +104,35 @@ def get_dashboard(conn: Connection) -> dict:
 
     all_activity = []
     for r in ca_rows:
-        all_activity.append({
-            "id": r.id,
-            "source": "contact_activity",
-            "summary": f"{r.type}: {r.description or ''}".strip(": "),
-            "occurred_at": str(r.occurred_at),
-            "related_id": r.contact_id,
-        })
+        all_activity.append(
+            {
+                "id": r.id,
+                "source": "contact_activity",
+                "summary": f"{r.type}: {r.description or ''}".strip(": "),
+                "occurred_at": str(r.occurred_at),
+                "related_id": r.contact_id,
+            }
+        )
     for r in da_rows:
-        all_activity.append({
-            "id": r.id,
-            "source": "deal_activity",
-            "summary": f"{r.type}: {r.description or ''}".strip(": "),
-            "occurred_at": str(r.occurred_at),
-            "related_id": r.deal_id,
-        })
+        all_activity.append(
+            {
+                "id": r.id,
+                "source": "deal_activity",
+                "summary": f"{r.type}: {r.description or ''}".strip(": "),
+                "occurred_at": str(r.occurred_at),
+                "related_id": r.deal_id,
+            }
+        )
     for r in sc_rows:
-        all_activity.append({
-            "id": r.id,
-            "source": "stage_change",
-            "summary": f"Moved from {r.from_stage} to {r.to_stage}",
-            "occurred_at": str(r.changed_at),
-            "related_id": r.deal_id,
-        })
+        all_activity.append(
+            {
+                "id": r.id,
+                "source": "stage_change",
+                "summary": f"Moved from {r.from_stage} to {r.to_stage}",
+                "occurred_at": str(r.changed_at),
+                "related_id": r.deal_id,
+            }
+        )
 
     all_activity.sort(key=lambda x: (x["occurred_at"], x["id"]), reverse=True)
     recent_activity = all_activity[:20]
@@ -136,28 +145,28 @@ def get_dashboard(conn: Connection) -> dict:
         select(contact_activities)
         .where(contact_activities.c.follow_up_date.isnot(None))
         .where(contact_activities.c.follow_up_date < today_str)
-        .where(contact_activities.c.follow_up_done == False)
+        .where(contact_activities.c.follow_up_done.is_(False))
     ).fetchall()
 
     upcoming_ca = conn.execute(
         select(contact_activities)
         .where(contact_activities.c.follow_up_date >= today_str)
         .where(contact_activities.c.follow_up_date <= upcoming_end)
-        .where(contact_activities.c.follow_up_done == False)
+        .where(contact_activities.c.follow_up_done.is_(False))
     ).fetchall()
 
     overdue_da = conn.execute(
         select(deal_activities)
         .where(deal_activities.c.follow_up_date.isnot(None))
         .where(deal_activities.c.follow_up_date < today_str)
-        .where(deal_activities.c.follow_up_done == False)
+        .where(deal_activities.c.follow_up_done.is_(False))
     ).fetchall()
 
     upcoming_da = conn.execute(
         select(deal_activities)
         .where(deal_activities.c.follow_up_date >= today_str)
         .where(deal_activities.c.follow_up_date <= upcoming_end)
-        .where(deal_activities.c.follow_up_done == False)
+        .where(deal_activities.c.follow_up_done.is_(False))
     ).fetchall()
 
     def _row_dict(r, source):
@@ -171,9 +180,9 @@ def get_dashboard(conn: Connection) -> dict:
         "pipeline_by_stage": pipeline_by_stage,
         "recent_activity": recent_activity,
         "follow_ups": {
-            "overdue": [_row_dict(r, "contact") for r in overdue_ca] +
-                       [_row_dict(r, "deal") for r in overdue_da],
-            "upcoming": [_row_dict(r, "contact") for r in upcoming_ca] +
-                        [_row_dict(r, "deal") for r in upcoming_da],
+            "overdue": [_row_dict(r, "contact") for r in overdue_ca]
+            + [_row_dict(r, "deal") for r in overdue_da],
+            "upcoming": [_row_dict(r, "contact") for r in upcoming_ca]
+            + [_row_dict(r, "deal") for r in upcoming_da],
         },
     }

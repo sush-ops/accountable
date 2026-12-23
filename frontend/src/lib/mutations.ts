@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { api, ApiError } from './api'
+import { ApiError } from './api'
 import { toast } from 'sonner'
 
 export function useSave<TData, TVariables>(

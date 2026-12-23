@@ -1,4 +1,4 @@
-from datetime import datetime, date, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 
 def test_dashboard_shape(client):
@@ -39,21 +39,30 @@ def test_follow_up_boundaries(client):
     today = date.today().isoformat()
     in_7 = (date.today() + timedelta(days=7)).isoformat()
 
-    client.post(f"/api/contacts/{cid}/activities", json={
-        "type": "note",
-        "occurred_at": datetime.utcnow().isoformat(),
-        "follow_up_date": yesterday,
-    })
-    client.post(f"/api/contacts/{cid}/activities", json={
-        "type": "call",
-        "occurred_at": datetime.utcnow().isoformat(),
-        "follow_up_date": today,
-    })
-    client.post(f"/api/contacts/{cid}/activities", json={
-        "type": "email",
-        "occurred_at": datetime.utcnow().isoformat(),
-        "follow_up_date": in_7,
-    })
+    client.post(
+        f"/api/contacts/{cid}/activities",
+        json={
+            "type": "note",
+            "occurred_at": datetime.now(UTC).isoformat(),
+            "follow_up_date": yesterday,
+        },
+    )
+    client.post(
+        f"/api/contacts/{cid}/activities",
+        json={
+            "type": "call",
+            "occurred_at": datetime.now(UTC).isoformat(),
+            "follow_up_date": today,
+        },
+    )
+    client.post(
+        f"/api/contacts/{cid}/activities",
+        json={
+            "type": "email",
+            "occurred_at": datetime.now(UTC).isoformat(),
+            "follow_up_date": in_7,
+        },
+    )
 
     r = client.get("/api/dashboard")
     body = r.json()
@@ -72,11 +81,14 @@ def test_recent_activity_capped_at_20(client):
     cid = contact["id"]
 
     for i in range(25):
-        client.post(f"/api/contacts/{cid}/activities", json={
-            "type": "note",
-            "description": f"act {i}",
-            "occurred_at": f"2026-01-{i + 1:02d}T10:00:00",
-        })
+        client.post(
+            f"/api/contacts/{cid}/activities",
+            json={
+                "type": "note",
+                "description": f"act {i}",
+                "occurred_at": f"2026-01-{i + 1:02d}T10:00:00",
+            },
+        )
 
     recent = client.get("/api/dashboard").json()["recent_activity"]
     assert len(recent) == 20
@@ -89,12 +101,22 @@ def test_recent_activity_tie_breaking_id_desc(client):
 
     # Use a timestamp newer than any seed data so both entries land in the top 20
     t = "2027-01-01T12:00:00"
-    a1 = client.post(f"/api/contacts/{cid}/activities", json={
-        "type": "note", "description": "lower id", "occurred_at": t,
-    }).json()
-    a2 = client.post(f"/api/contacts/{cid}/activities", json={
-        "type": "call", "description": "higher id", "occurred_at": t,
-    }).json()
+    a1 = client.post(
+        f"/api/contacts/{cid}/activities",
+        json={
+            "type": "note",
+            "description": "lower id",
+            "occurred_at": t,
+        },
+    ).json()
+    a2 = client.post(
+        f"/api/contacts/{cid}/activities",
+        json={
+            "type": "call",
+            "description": "higher id",
+            "occurred_at": t,
+        },
+    ).json()
     assert a2["id"] > a1["id"]
 
     recent = client.get("/api/dashboard").json()["recent_activity"]
