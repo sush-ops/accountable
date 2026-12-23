@@ -1,0 +1,24 @@
+pre-commit:
+  piped: true
+  commands:
+    1_prettier:
+      glob: "frontend/src/**/*.{ts,tsx,css}"
+      run: npx prettier --write {staged_files}
+      stage_fixed: true
+
+    2_ruff_format:
+      glob: "backend/**/*.py"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+
+    3_eslint:
+      glob: "frontend/src/**/*.{ts,tsx}"
+      run: npm run lint --workspace frontend
+
+    4_tsc:
+      glob: "frontend/src/**/*.{ts,tsx}"
+      run: npm run typecheck --workspace frontend
+
+    5_ruff_check:
+      glob: "backend/**/*.py"
+      run: uv run ruff check backend
