@@ -7,16 +7,14 @@ import { Shell } from './Shell'
 import { NoServerBanner } from './NoServerBanner'
 import { Skeleton } from '@/components/Skeleton'
 
+const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage'))
 const OrganizationsPage = lazy(() => import('@/features/organizations/OrganizationsPage'))
 const OrganizationPage = lazy(() => import('@/features/organizations/OrganizationPage'))
 const ContactsPage = lazy(() => import('@/features/contacts/ContactsPage'))
 const ContactPage = lazy(() => import('@/features/contacts/ContactPage'))
 const DealsPage = lazy(() => import('@/features/deals/DealsPage'))
 const DealPage = lazy(() => import('@/features/deals/DealPage'))
-
-function Placeholder({ name }: { name: string }) {
-  return <div style={{ padding: 24, fontSize: 24, fontWeight: 700 }}>{name}</div>
-}
+const PipelinePage = lazy(() => import('@/features/pipeline/PipelinePage'))
 
 export default function App() {
   return (
@@ -26,14 +24,14 @@ export default function App() {
         <Shell>
           <Suspense fallback={<Skeleton />}>
             <Routes>
-              <Route path="/" element={<Placeholder name="Dashboard" />} />
+              <Route path="/" element={<DashboardPage />} />
               <Route path="/organizations" element={<OrganizationsPage />} />
               <Route path="/organizations/:id" element={<OrganizationPage />} />
               <Route path="/contacts" element={<ContactsPage />} />
               <Route path="/contacts/:id" element={<ContactPage />} />
               <Route path="/deals" element={<DealsPage />} />
               <Route path="/deals/:id" element={<DealPage />} />
-              <Route path="/pipeline" element={<Placeholder name="Pipeline" />} />
+              <Route path="/pipeline" element={<PipelinePage />} />
             </Routes>
           </Suspense>
         </Shell>

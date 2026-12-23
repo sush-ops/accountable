@@ -1,4 +1,43 @@
-# Accountable MVP — Specification
+# Accountable — Product Specification
+
+## Product
+
+### Problem
+
+A small business keeps track of its customers and sales in spreadsheets, inboxes and people's heads. Nobody can see at a glance which companies we deal with, who our contacts are, what's in the sales pipeline, what happened last with a customer or what needs doing next.
+
+### What it is
+
+Accountable is a business management system: a sales CRM that will grow into a full Business OS, including ERP. The current version is a complete sales CRM for one person, running on their own computer — a private Salesforce that does the everyday CRM essentials really well, sharp, modern, professional, and a pleasure to use.
+
+**Five sections:** Dashboard, Organizations, Contacts, Deals, Pipeline. See §5 for detailed behaviour.
+
+**Four record types:** Organization, Contact, Deal, Activity (Contact or Deal variant). See §2 for the data model.
+
+### Users and scope
+
+One salesperson, using Accountable on their own computer every day. No other systems are involved.
+
+### Constraints
+
+- Runs locally with one documented command that works on Mac, Linux and Windows; no internet connection needed to use it.
+- Every change persists after a browser refresh and after a restart.
+- One documented command resets the data to the sample data.
+- Light mode; designed for a laptop or desktop screen. US dollars only.
+- Not in scope: sign-in, user accounts, multi-user, dark mode, mobile layout, AI features, email/calendar/phone integrations, non-USD currencies, reports beyond the dashboard, tags, custom fields, editable pipeline stages, import/export.
+
+### Success criteria
+
+1. Someone non-technical can start Accountable with the one documented command, open it in a browser and land on the dashboard, with sample data on every screen.
+2. Organizations, contacts and deals can each be added, found by searching, sorted, edited and deleted from their tables, and every change persists after a refresh and after a restart. Deleting asks first. The reset command brings back the sample data.
+3. Contacts can be filtered by status, and each record's page shows the records it's linked to.
+4. Dragging a deal to another column on the pipeline changes its stage and its probability of close, and the deals list reflects both. A card dropped anywhere in a column stays there after a refresh. The board's and columns' totals and expected revenue change as soon as the card moves. A deal added in a column starts at that stage, and late deals stand out.
+5. An activity or follow-up logged on a contact or deal appears in its timeline, newest first, and so does an entry for each change of stage. Follow-ups show on the dashboard as upcoming or overdue until they're marked done.
+6. The dashboard's figures match the data and reflect a deal marked won or a new follow-up.
+7. Every screen is sharp, modern and professional, and follows the brand. The dashboard is visually stunning, with a line chart, a bar chart and a visual of the pipeline.
+8. Before it's called done, someone has used it end to end in a real browser, the way a salesperson would: every section and every action above, each screen checked by eye, with no errors in the browser's console.
+
+---
 
 ## Concerns
 
@@ -432,6 +471,6 @@ The backend and frontend communicate at `http://localhost:8000/api` in developme
 
 ---
 
-## 10. Out of Scope (MVP)
+## 10. Out of Scope
 
-Sign-in, user accounts, multi-user, dark mode, mobile layout, AI features, email/calendar/phone integrations, non-USD currencies, reports beyond the dashboard, tags, custom fields, editable pipeline stages, import/export.
+Sign-in, user accounts, multi-user, dark mode, mobile layout, AI features, email/calendar/phone integrations, non-USD currencies, reports beyond the dashboard, tags, custom fields, editable pipeline stages, import/export. See §Product › Constraints for the full list.
