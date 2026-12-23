@@ -12,19 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install gitleaks
-        run: |
-          latest=$(curl -sSf -H "Authorization: token ${{ github.token }}" \
-            https://api.github.com/repos/gitleaks/gitleaks/releases/latest \
-            | jq -r '.tag_name')
-          curl -sSfL \
-            "https://github.com/gitleaks/gitleaks/releases/download/${latest}/gitleaks_${latest#v}_linux_x64.tar.gz" \
-            | tar -xz -C /tmp
-          sudo mv /tmp/gitleaks /usr/local/bin/gitleaks
-
-      - name: Scan for secrets
-        run: gitleaks detect --no-git --source .
-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

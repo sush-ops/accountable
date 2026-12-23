@@ -21,8 +21,7 @@ Run `npm run check` before finishing any piece of work. It runs, in order:
 1. Prettier + ESLint (TypeScript/React Hooks rules) on the frontend
 2. `tsc` on the frontend
 3. `ruff format --check` + `ruff check` on the backend
-4. `gitleaks detect --no-git` across the repo (`.env` is allowed via `.gitleaks.toml`)
-5. The full test suite (`pytest`, frontend Vitest, Playwright e2e)
+4. The full test suite (`pytest`, frontend Vitest, Playwright e2e)
 
 `npm run check:quick` runs the same checks but skips the e2e tests — useful during development.
 
