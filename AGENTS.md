@@ -14,6 +14,10 @@ Each change has its own folder at `docs/changes/<branch name>/`, containing `int
 
 Update `docs/STATUS.md` when you finish a piece of work
 
+## Deploy
+
+After the review fixes and before the merge, follow `docs/IMPROVE.md`.
+
 ## Checks
 
 Run `npm run check` before finishing any piece of work. It runs, in order:
