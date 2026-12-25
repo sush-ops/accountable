@@ -23,8 +23,8 @@ One salesperson, using Accountable on their own computer every day. No other sys
 - Runs locally with one documented command that works on Mac, Linux and Windows; no internet connection needed to use it.
 - Every change persists after a browser refresh and after a restart.
 - One documented command resets the data to the sample data.
-- Light mode; designed for a laptop or desktop screen. US dollars only.
-- Not in scope: sign-in, user accounts, multi-user, dark mode, mobile layout, AI features, email/calendar/phone integrations, non-USD currencies, reports beyond the dashboard, tags, custom fields, editable pipeline stages, import/export.
+- Designed for a laptop or desktop screen. US dollars only. Supports light and dark mode; light is the default; the user's choice is persisted in `localStorage` and survives a page reload.
+- Not in scope: sign-in, user accounts, multi-user, mobile layout, AI features, email/calendar/phone integrations, non-USD currencies, reports beyond the dashboard, tags, custom fields, editable pipeline stages, import/export.
 
 ### Success criteria
 
@@ -378,7 +378,19 @@ Load all three from Google Fonts.
 | `--color-bg` | `#F0F4F5` | Page background (light mode) |
 | `--color-surface` | `#FFFFFF` | Panels, cards, modals |
 
-Sea Green and Marigold are too bright for small body copy on light backgrounds — darken them (`#04A07A` and `#B8860B`) when used as text colour directly.
+Sea Green and Marigold are too bright for small body copy on light backgrounds — darken them (`#04A07A` and `#B8860B`) when used as text colour directly. On dark backgrounds, lighten them slightly instead (`#2FFFC0` and `#FFD580`) when used as text.
+
+#### Dark mode token overrides
+
+When the `data-theme="dark"` attribute is set on `<html>`, the following tokens are overridden:
+
+| Token | Dark value | Notes |
+|-------|------------|-------|
+| `--color-bg` | `#04232E` | Page background |
+| `--color-surface` | `#073B4C` | Panels, cards, modals (Midnight) |
+| `--color-ink` | `#CDD8DB` | Body text (Sea Mist) |
+
+All other tokens (brand colours, alert, info, status, stage) stay the same in both modes. Chart elements (axis labels, grid lines, tooltip backgrounds) must reference these tokens explicitly rather than hard-coding hex values.
 
 **Chart series colours:** Sea Green → Marigold → Coral → Cerulean → Raspberry (in that order for multi-series charts).
 
@@ -386,10 +398,11 @@ Sea Green and Marigold are too bright for small body copy on light backgrounds �
 
 ### 6.3 Surfaces & Layout
 
-- Page background: `#F0F4F5`. Panels and cards: white, `border-radius: 12px`, no border, `box-shadow: 0 1px 4px rgba(7,59,76,0.08)`.
+- **Light mode:** page background `#F0F4F5`; panels and cards white with `border-radius: 12px`, no border, `box-shadow: 0 1px 4px rgba(7,59,76,0.08)`.
+- **Dark mode:** page background `#04232E`; panels and cards `#073B4C` (Midnight) with the same radius; shadow adjusted to `0 1px 4px rgba(0,0,0,0.3)`.
 - Do not use single-edge borders on panels or top-of-page dividers.
 - Do not use gradient fills (except sparingly on the dashboard hero area if needed).
-- Sidebar navigation: white, 240 px wide, with the Accountable wordmark at the top. Active nav item uses a Sea Green left accent bar.
+- Sidebar navigation: 240 px wide, with the Accountable wordmark at the top. Active nav item uses a Sea Green left accent bar. A light/dark toggle sits at the very bottom of the sidebar, below the nav links; it shows a sun icon in dark mode and a moon icon in light mode.
 
 ### 6.4 Components
 
@@ -438,6 +451,7 @@ Seed data lives in `backend/seed.py` and runs via `npm run seed` (which calls `u
 - Pure utility functions: date helpers, `expectedRevenue` calculation, stage default probability lookup.
 - Hooks: mock Axios, verify query key invalidation on mutation.
 - Component smoke tests with React Testing Library for the most complex components (DealCard, ActivityTimeline, FollowUpItem).
+- Theme persistence: verify that the `useTheme` hook reads the saved value from `localStorage` on mount and writes back when toggled; verify that an absent or invalid stored value defaults to light mode.
 
 ### 8.3 End-to-End (Playwright)
 
@@ -456,6 +470,7 @@ Each test starts with a fresh seeded database (`--setup` global fixture calls th
 | Log deal activity with follow-up | Appears in deal timeline; appears on dashboard follow-ups |
 | Mark follow-up done | Removed from dashboard follow-ups |
 | Filter contacts by status | Only matching rows shown |
+| Dark mode toggle + reload | Toggle to dark; reload; page loads in dark mode |
 
 ---
 
@@ -473,4 +488,4 @@ The backend and frontend communicate at `http://localhost:8000/api` in developme
 
 ## 10. Out of Scope
 
-Sign-in, user accounts, multi-user, dark mode, mobile layout, AI features, email/calendar/phone integrations, non-USD currencies, reports beyond the dashboard, tags, custom fields, editable pipeline stages, import/export. See §Product › Constraints for the full list.
+Sign-in, user accounts, multi-user, mobile layout, AI features, email/calendar/phone integrations, non-USD currencies, reports beyond the dashboard, tags, custom fields, editable pipeline stages, import/export. See §Product › Constraints for the full list.
