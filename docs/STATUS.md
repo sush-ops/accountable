@@ -46,6 +46,14 @@
 - Component tests: `DataTable.test.tsx` (6), `ConfirmDelete.test.tsx` (5), `ContactForm.test.tsx` (5), `DealForm.test.tsx` (5)
 - 46 frontend tests total, all passing
 
+### Dark mode ✅
+- `[data-theme="dark"]` token block in `tokens.css`: page bg `#04232E`, surface `#073B4C`, ink, mist, stage tints, shadows, status/segmented variants
+- `--chart-grid` / `--chart-tick` tokens in both `:root` and dark blocks; CSS cascade overrides in `global.css` for Recharts SVG elements
+- `frontend/src/lib/theme.ts`: `useTheme()` hook — reads `localStorage` key `theme`, applies `data-theme` attribute via `useLayoutEffect`, returns `{ theme, toggleTheme }`
+- Sun/Moon toggle button at the bottom of the sidebar in `Shell.tsx`; three hardcoded `#F0F4F5` values replaced with `var(--color-bg)`
+- `frontend/src/lib/theme.test.ts`: Vitest unit tests for localStorage read/write
+- `e2e/dark-mode.spec.ts`: Playwright test — toggle → reload → verify `data-theme="dark"`; toggle back → reload → verify `data-theme="light"`
+
 ## Fixes
 
 ### Code review — Dec 2026
@@ -53,6 +61,14 @@ Two bugs found during pre-merge review and fixed:
 
 - **Timeline tie-breaking reversed** (`backend/app/deals/service.py`, `backend/app/dashboard/service.py`): sort key `(at, -id)` with `reverse=True` broke ties by id ASC instead of id DESC. Fixed to `(at, id)` with `reverse=True`.
 - **`probability_overridden` set on stage change** (`backend/app/deals/service.py`): `update_deal()` could set `probability_overridden=True` when the stage changed, contradicting the spec rule that the flag is always cleared on stage change. Fixed to always use default probability and clear the flag when the stage changes.
+
+### Code review — dark-mode branch (Dec 2026)
+Two bugs found during pre-merge review and fixed:
+
+- **Dark mode token values did not match spec §6.2** (`frontend/src/styles/tokens.css`): initial build used `#0d1117` / `#161c27` for bg/surface and `#dee6ed` for ink. Fixed to `#04232E` / `#073B4C` / `#cdd8db` per spec, with all derived muted/status/segmented variants updated.
+- **Chart theming bypassed CSS tokens** (`frontend/src/features/dashboard/DashboardPage.tsx`): Recharts SVG presentation attributes cannot be overridden by CSS variables passed as React props. Fixed by adding `--chart-grid` / `--chart-tick` CSS tokens and cascade overrides in `global.css`; removed `useTheme()` / `isDark` from `DashboardPage.tsx`.
+
+One nit addressed: `useEffect` → `useLayoutEffect` in `theme.ts` to prevent flash of light theme on initial dark-mode load.
 
 ## Next
 

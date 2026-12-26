@@ -59,3 +59,33 @@ New tests added: `test_put_stage_change_clears_probability_overridden`,
 3. **`recent_activity` loads full tables before slicing to 20** — all rows from three tables
    are fetched into Python memory before sorting and slicing. Plan describes this as a SQL
    `UNION … ORDER BY … LIMIT 20`. Harmless at seed-data scale; left as a future clean-up.
+
+---
+
+## Review log — dark-mode branch (2026-12-26)
+
+### Important (both fixed before merge)
+
+**1. Dark mode token values did not match spec §6.2**
+Initial build used `#0d1117` / `#161c27` for page background and surface instead of the
+spec-mandated `#04232E` / `#073B4C` (Midnight). Ink color was `#dee6ed` instead of `#cdd8db`.
+All muted/faint/segmented/status variants derived from the wrong base were also wrong.
+*Fix:* corrected all dark-mode token values to match spec §6.2 exactly.
+
+**2. Chart theming bypassed CSS tokens**
+`DashboardPage.tsx` imported `useTheme()` and switched Recharts grid/tick colors via JS
+(`isDark ? 'rgba(224,238,242,.08)' : 'rgba(7,59,76,.06)'`). Recharts renders SVG
+presentation attributes which CSS variables on React props cannot override, so the charts
+would have stayed light-coloured in dark mode. Plan phase 3 called for CSS-token-driven
+overrides, not JS-side detection.
+*Fix:* added `--chart-grid` / `--chart-tick` tokens to both `:root` and `[data-theme="dark"]`
+blocks in `tokens.css`; added CSS cascade overrides in `global.css` targeting
+`.recharts-cartesian-grid-horizontal line` and `.recharts-cartesian-axis-tick-value`. Removed
+`useTheme()` import and `isDark` logic from `DashboardPage.tsx`.
+
+### Nits (addressed)
+
+1. **`useEffect` → `useLayoutEffect` for `data-theme` application** — `useEffect` fires after
+   paint, causing a flash of the light theme on first render before the dark theme applies.
+   `useLayoutEffect` runs synchronously before the browser paints, eliminating the flash.
+   *Fix:* changed `useEffect` to `useLayoutEffect` in `frontend/src/lib/theme.ts`.
