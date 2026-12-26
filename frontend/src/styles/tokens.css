@@ -65,3 +65,22 @@
   --shadow-card: 0 1px 4px rgba(7, 59, 76, 0.08);
   --shadow-modal: 0 8px 32px rgba(7, 59, 76, 0.16);
 }
+
+[data-theme='dark'] {
+  --color-ink: #e0eef2;
+  --color-mist: #1a4a5e;
+  --color-bg: #04232e;
+  --color-surface: #073b4c;
+
+  /* Stage tint backgrounds */
+  --stage-new-bg: rgba(17, 138, 178, 0.18);
+  --stage-qualified-bg: rgba(6, 214, 160, 0.14);
+  --stage-proposal-bg: rgba(255, 193, 69, 0.14);
+  --stage-negotiation-bg: rgba(247, 140, 107, 0.14);
+  --stage-won-bg: rgba(4, 160, 122, 0.14);
+  --stage-lost-bg: rgba(154, 173, 180, 0.12);
+
+  /* Shadows */
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
