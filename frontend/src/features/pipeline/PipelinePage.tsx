@@ -31,15 +31,6 @@ const STAGE_COLOR: Record<string, string> = {
   lost: '#9aadb4',
 }
 
-const STAGE_BG: Record<string, string> = {
-  new: '#e8f4f8',
-  qualified: '#e6faf4',
-  proposal: '#fff8e6',
-  negotiation: '#fef2ed',
-  won: '#e6f7f3',
-  lost: '#f0f4f5',
-}
-
 // ── Card view (pure, no dnd hooks) ────────────────────────────────────────────
 function CardView({
   card,
@@ -53,10 +44,10 @@ function CardView({
   return (
     <div
       style={{
-        background: '#fff',
+        background: 'var(--color-surface)',
         borderRadius: 10,
         padding: '11px 14px',
-        boxShadow: dragging ? '0 8px 24px rgba(7,59,76,.18)' : '0 1px 3px rgba(7,59,76,.07)',
+        boxShadow: dragging ? 'var(--shadow-modal)' : 'var(--shadow-card)',
         borderLeft: `3px solid ${card.is_late ? '#EF476F' : STAGE_COLOR[card.stage]}`,
         cursor: dragging ? 'grabbing' : 'grab',
         userSelect: 'none',
@@ -92,8 +83,8 @@ function CardView({
             fontWeight: 600,
             padding: '1px 6px',
             borderRadius: 4,
-            background: 'rgba(7,59,76,.06)',
-            color: 'rgba(7,59,76,.5)',
+            background: 'var(--color-border-subtle)',
+            color: 'var(--color-ink-muted)',
           }}
         >
           {card.probability}%
@@ -104,7 +95,7 @@ function CardView({
           style={{
             fontSize: 11,
             fontFamily: 'var(--font-mono)',
-            color: card.is_late ? '#EF476F' : 'rgba(7,59,76,.4)',
+            color: card.is_late ? '#EF476F' : 'var(--color-ink-faint)',
           }}
         >
           {card.is_late && '⚠ '}
@@ -161,7 +152,7 @@ function Column({
         flexDirection: 'column',
         background: 'var(--color-bg)',
         borderRadius: 12,
-        border: '1px solid rgba(7,59,76,.07)',
+        border: '1px solid var(--color-border)',
         overflow: 'hidden',
       }}
     >
@@ -169,8 +160,8 @@ function Column({
       <div
         style={{
           padding: '12px 14px 10px',
-          background: '#fff',
-          borderBottom: '1px solid rgba(7,59,76,.06)',
+          background: 'var(--color-surface)',
+          borderBottom: '1px solid var(--color-border-subtle)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 5 }}>
@@ -182,17 +173,19 @@ function Column({
               borderRadius: 20,
               fontSize: 11,
               fontWeight: 700,
-              background: STAGE_BG[col.stage],
+              background: `var(--stage-${col.stage}-bg)`,
               color: STAGE_COLOR[col.stage],
             }}
           >
             {STAGE_LABELS[col.stage]}
           </span>
-          <span style={{ fontSize: 11, fontWeight: 600, color: 'rgba(7,59,76,.35)' }}>
+          <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--color-ink-faint)' }}>
             {col.count}
           </span>
         </div>
-        <div style={{ fontSize: 12, fontFamily: 'var(--font-mono)', color: 'rgba(7,59,76,.5)' }}>
+        <div
+          style={{ fontSize: 12, fontFamily: 'var(--font-mono)', color: 'var(--color-ink-muted)' }}
+        >
           {money(col.value)}
           {col.expected_revenue !== col.value && (
             <span style={{ opacity: 0.6, fontSize: 11 }}> · exp {money(col.expected_revenue)}</span>
@@ -222,7 +215,7 @@ function Column({
           <div
             style={{
               fontSize: 12,
-              color: 'rgba(7,59,76,.2)',
+              color: 'var(--color-ink-faint)',
               textAlign: 'center',
               padding: '20px 0',
             }}
@@ -233,7 +226,7 @@ function Column({
       </div>
 
       {/* Add deal */}
-      <div style={{ padding: '8px 10px', borderTop: '1px solid rgba(7,59,76,.05)' }}>
+      <div style={{ padding: '8px 10px', borderTop: '1px solid var(--color-border-subtle)' }}>
         <button
           onClick={() => onAddDeal(col.stage)}
           style={{
@@ -244,11 +237,11 @@ function Column({
             gap: 5,
             padding: '7px 0',
             background: 'transparent',
-            border: '1px dashed rgba(7,59,76,.2)',
+            border: '1px dashed var(--input-border)',
             borderRadius: 8,
             fontSize: 12,
             fontWeight: 600,
-            color: 'rgba(7,59,76,.4)',
+            color: 'var(--color-ink-muted)',
             cursor: 'pointer',
             fontFamily: 'inherit',
             transition: 'border-color .12s, color .12s',
@@ -258,8 +251,8 @@ function Column({
             ;(e.currentTarget as HTMLButtonElement).style.color = STAGE_COLOR[col.stage]
           }}
           onMouseLeave={(e) => {
-            ;(e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(7,59,76,.2)'
-            ;(e.currentTarget as HTMLButtonElement).style.color = 'rgba(7,59,76,.4)'
+            ;(e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--input-border)'
+            ;(e.currentTarget as HTMLButtonElement).style.color = 'var(--color-ink-muted)'
           }}
         >
           <Plus size={13} />
@@ -396,11 +389,11 @@ export default function PipelinePage() {
           display: 'flex',
           gap: 24,
           alignItems: 'center',
-          background: '#fff',
+          background: 'var(--color-surface)',
           borderRadius: 12,
           padding: '12px 20px',
           marginBottom: 16,
-          boxShadow: '0 1px 4px rgba(7,59,76,.06), 0 0 0 1px rgba(7,59,76,.04)',
+          boxShadow: 'var(--shadow-card)',
         }}
       >
         <Stat label="Open Pipeline" value={money(displayOpenValue)} />
@@ -481,5 +474,5 @@ function Stat({ label, value, alert = false }: { label: string; value: string; a
 }
 
 function Divider() {
-  return <div style={{ width: 1, height: 32, background: 'rgba(7,59,76,.07)', flexShrink: 0 }} />
+  return <div style={{ width: 1, height: 32, background: 'var(--color-border)', flexShrink: 0 }} />
 }

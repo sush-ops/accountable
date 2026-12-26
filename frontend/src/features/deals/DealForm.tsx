@@ -93,6 +93,7 @@ export function DealForm({
     }
   }, [open, initial, defaultStage, reset])
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const watchedStage = watch('stage') as DealStage
   const watchedOrgId = watch('organization_id')
   const isClosedStage = watchedStage === 'won' || watchedStage === 'lost'

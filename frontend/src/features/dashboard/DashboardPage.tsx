@@ -19,6 +19,7 @@ import {
   TrendingDown,
 } from 'lucide-react'
 import { useDashboard, useMarkDone } from './api'
+import { useTheme } from '@/lib/theme'
 import type { ActivityItem, FollowUpItem, PipelineStage } from './types'
 import { money, axisLabel, formatShortMonth, formatDate, formatDateTime } from '@/lib/format'
 import { Skeleton } from '@/components/Skeleton'
@@ -44,7 +45,7 @@ const STAGE_ORDER = ['new', 'qualified', 'proposal', 'negotiation'] as const
 const CARD = {
   background: 'var(--color-surface)',
   borderRadius: 'var(--radius-lg)',
-  boxShadow: '0 1px 4px rgba(7,59,76,.06), 0 0 0 1px rgba(7,59,76,.04)',
+  boxShadow: 'var(--shadow-card)',
 } as const
 
 // ── Utilities ────────────────────────────────────────────────────────────────
@@ -220,8 +221,8 @@ function RevTooltip({ active, payload }: any) {
   return (
     <div
       style={{
-        background: '#fff',
-        border: '1px solid rgba(7,59,76,.1)',
+        background: 'var(--color-surface)',
+        border: '1px solid var(--color-mist)',
         borderRadius: 8,
         padding: '8px 12px',
         fontSize: 12,
@@ -240,8 +241,8 @@ function BarTooltip({ active, payload }: any) {
   return (
     <div
       style={{
-        background: '#fff',
-        border: '1px solid rgba(7,59,76,.1)',
+        background: 'var(--color-surface)',
+        border: '1px solid var(--color-mist)',
         borderRadius: 8,
         padding: '8px 12px',
         fontSize: 12,
@@ -254,10 +255,10 @@ function BarTooltip({ active, payload }: any) {
 
 // ── Activity feed ─────────────────────────────────────────────────────────────
 const BADGE: Record<string, { bg: string; color: string }> = {
-  call: { bg: '#E5F3FA', color: '#0D6E8E' },
-  email: { bg: '#EAF9F4', color: '#04A07A' },
-  note: { bg: '#EAF9F4', color: '#04A07A' },
-  stage: { bg: '#FEF7E5', color: '#9B6A00' },
+  call: { bg: 'var(--badge-call-bg)', color: 'var(--badge-call-color)' },
+  email: { bg: 'var(--badge-email-bg)', color: 'var(--badge-email-color)' },
+  note: { bg: 'var(--badge-email-bg)', color: 'var(--badge-email-color)' },
+  stage: { bg: 'var(--badge-stage-bg)', color: 'var(--badge-stage-color)' },
 }
 
 function ActivityFeed({ items }: { items: ActivityItem[] }) {
@@ -291,7 +292,7 @@ function ActivityFeed({ items }: { items: ActivityItem[] }) {
                 display: 'flex',
                 gap: 10,
                 padding: '9px 0',
-                borderBottom: idx < items.length - 1 ? '1px solid #F4F7F8' : 'none',
+                borderBottom: idx < items.length - 1 ? '1px solid var(--color-mist)' : 'none',
               }}
             >
               <div
@@ -360,7 +361,7 @@ function FollowUpEntry({
         padding: '9px 11px',
         borderRadius: 8,
         marginBottom: 6,
-        background: isOverdue ? '#FFF0F3' : '#F0FBF8',
+        background: isOverdue ? 'var(--followup-overdue-bg)' : 'var(--followup-upcoming-bg)',
         borderLeft: `2px solid ${accentColor}`,
       }}
     >
@@ -484,6 +485,8 @@ function FollowUpsPanel({
 export default function DashboardPage() {
   const { data, isLoading, isError } = useDashboard()
   const { mutate: markDone } = useMarkDone()
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
 
   if (isLoading) {
     return (
@@ -543,7 +546,8 @@ export default function DashboardPage() {
   const wonTrend = computeTrend(wonThisMonth, wonPrevMonth)
   const revTrend = computeTrend(revThisMonth, revPrevMonth)
 
-  const tickStyle = { fontSize: 10, fill: 'rgba(7,59,76,.4)' }
+  const gridStroke = isDark ? 'rgba(224,238,242,.08)' : 'rgba(7,59,76,.06)'
+  const tickStyle = { fontSize: 10, fill: isDark ? 'rgba(224,238,242,.4)' : 'rgba(7,59,76,.4)' }
 
   return (
     <div>
@@ -616,7 +620,7 @@ export default function DashboardPage() {
           </div>
           <ResponsiveContainer width="100%" height={120}>
             <LineChart data={revChartData} margin={{ top: 2, right: 4, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(7,59,76,.06)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
               <XAxis
                 dataKey="month"
                 tick={tickStyle}
@@ -664,7 +668,7 @@ export default function DashboardPage() {
           </div>
           <ResponsiveContainer width="100%" height={120}>
             <LineChart data={ytdCumulative} margin={{ top: 2, right: 4, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(7,59,76,.06)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
               <XAxis dataKey="month" tick={tickStyle} tickLine={false} axisLine={false} />
               <YAxis
                 tickFormatter={axisLabel}
@@ -706,7 +710,7 @@ export default function DashboardPage() {
           </div>
           <ResponsiveContainer width="100%" height={120}>
             <BarChart data={wonChartData} margin={{ top: 2, right: 4, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(7,59,76,.06)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />
               <XAxis
                 dataKey="month"
                 tick={tickStyle}
@@ -748,13 +752,20 @@ export default function DashboardPage() {
             <FunnelSvg stages={data.pipeline_by_stage} />
           </div>
           <div
-            style={{ width: 220, flexShrink: 0, paddingLeft: 24, borderLeft: '1px solid #F0F4F5' }}
+            style={{
+              width: 220,
+              flexShrink: 0,
+              paddingLeft: 24,
+              borderLeft: '1px solid var(--color-mist)',
+            }}
           >
             {STAGE_ORDER.map((stageKey, i) => {
               const sd = data.pipeline_by_stage.find((s) => s.stage === stageKey)
               return (
                 <div key={stageKey}>
-                  {i > 0 && <div style={{ height: 1, background: '#F0F4F5', margin: '8px 0' }} />}
+                  {i > 0 && (
+                    <div style={{ height: 1, background: 'var(--color-mist)', margin: '8px 0' }} />
+                  )}
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
                     <div
                       style={{

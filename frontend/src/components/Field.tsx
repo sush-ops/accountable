@@ -35,7 +35,7 @@ export function Field({ label, error, required, children }: FieldProps) {
 export const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '8px 12px',
-  border: '1px solid rgba(7,59,76,0.15)',
+  border: '1px solid var(--input-border)',
   borderRadius: 'var(--radius-md)',
   background: 'var(--color-surface)',
   fontSize: 'var(--text-base)',

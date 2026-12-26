@@ -41,6 +41,7 @@ export function DataTable<T>({
 
   const filtered = filterBySearch(data, searchQuery)
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: filtered,
     columns,
@@ -61,7 +62,8 @@ export function DataTable<T>({
           gap: 'var(--space-2)',
           marginBottom: 'var(--space-3)',
           fontSize: 'var(--text-sm)',
-          color: 'rgba(7,59,76,0.6)',
+          color: 'var(--color-ink)',
+          opacity: 0.6,
         }}
       >
         {searchQuery ? (
@@ -79,7 +81,7 @@ export function DataTable<T>({
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--text-sm)' }}>
           <thead>
             {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id} style={{ borderBottom: '1px solid rgba(7,59,76,0.1)' }}>
+              <tr key={hg.id} style={{ borderBottom: '1px solid var(--color-border)' }}>
                 {hg.headers.map((header) => (
                   <th
                     key={header.id}
@@ -91,7 +93,8 @@ export function DataTable<T>({
                       fontSize: 'var(--text-xs)',
                       textTransform: 'uppercase',
                       letterSpacing: '0.05em',
-                      color: 'rgba(7,59,76,0.6)',
+                      color: 'var(--color-ink)',
+                      opacity: 0.6,
                       cursor: header.column.getCanSort() ? 'pointer' : 'default',
                       whiteSpace: 'nowrap',
                       position: 'sticky',
@@ -123,7 +126,7 @@ export function DataTable<T>({
                   key={row.id}
                   onClick={() => onRowClick?.(row.original)}
                   style={{
-                    borderBottom: '1px solid rgba(7,59,76,0.06)',
+                    borderBottom: '1px solid var(--color-border-subtle)',
                     cursor: onRowClick ? 'pointer' : 'default',
                     transition: 'background 0.1s',
                   }}

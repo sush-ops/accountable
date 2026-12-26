@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Building2, Users, Briefcase, KanbanSquare } from 'lucide-react'
+import { LayoutDashboard, Building2, Users, Briefcase, KanbanSquare, Moon, Sun } from 'lucide-react'
+import { useTheme } from '@/lib/theme'
 
 const NAV_OVERVIEW = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
@@ -53,6 +54,7 @@ function NavItem({
 }
 
 export function Shell({ children }: { children: React.ReactNode }) {
+  const { theme, toggleTheme } = useTheme()
   return (
     <div style={{ display: 'flex', height: '100%', width: '100%' }}>
       <nav
@@ -60,7 +62,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           width: 200,
           minWidth: 200,
           background: 'var(--color-surface)',
-          borderRight: '1px solid rgba(7,59,76,.07)',
+          borderRight: '1px solid var(--color-mist)',
           display: 'flex',
           flexDirection: 'column',
           position: 'sticky',
@@ -73,7 +75,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <div
           style={{
             padding: '24px 20px 20px',
-            borderBottom: '1px solid #F0F4F5',
+            borderBottom: '1px solid var(--color-bg)',
           }}
         >
           <div
@@ -119,7 +121,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <NavItem key={item.to} {...item} />
           ))}
 
-          <div style={{ height: 1, background: '#F0F4F5', margin: '8px 20px' }} />
+          <div style={{ height: 1, background: 'var(--color-bg)', margin: '8px 20px' }} />
 
           <div
             style={{
@@ -140,16 +142,35 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Footer */}
-        <div style={{ padding: '16px 20px', borderTop: '1px solid #F0F4F5' }}>
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 11,
-              opacity: 0.3,
-            }}
-          >
+        <div
+          style={{
+            padding: '16px 20px',
+            borderTop: '1px solid var(--color-bg)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, opacity: 0.3 }}>
             v0.1.0 · MVP
           </div>
+          <button
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              cursor: 'pointer',
+              padding: 4,
+              display: 'flex',
+              alignItems: 'center',
+              color: 'var(--color-ink)',
+              opacity: 0.45,
+              borderRadius: 4,
+            }}
+          >
+            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
         </div>
       </nav>
 

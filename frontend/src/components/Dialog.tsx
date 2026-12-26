@@ -30,7 +30,7 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md' }: 
         position: 'fixed',
         inset: 0,
         zIndex: 1000,
-        background: 'rgba(7,59,76,0.4)',
+        background: 'var(--color-backdrop)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -61,7 +61,7 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md' }: 
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: 'var(--space-5) var(--space-6)',
-            borderBottom: '1px solid rgba(7,59,76,0.08)',
+            borderBottom: '1px solid var(--color-border-subtle)',
           }}
         >
           <h2 style={{ fontSize: 'var(--text-lg)', fontWeight: 700 }}>{title}</h2>
@@ -73,7 +73,7 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md' }: 
               border: 'none',
               cursor: 'pointer',
               fontSize: 20,
-              color: 'rgba(7,59,76,0.5)',
+              color: 'var(--icon-color)',
               width: 32,
               height: 32,
               borderRadius: 'var(--radius-sm)',
@@ -90,7 +90,7 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md' }: 
           <div
             style={{
               padding: 'var(--space-4) var(--space-6)',
-              borderTop: '1px solid rgba(7,59,76,0.08)',
+              borderTop: '1px solid var(--color-border-subtle)',
               display: 'flex',
               justifyContent: 'flex-end',
               gap: 'var(--space-3)',

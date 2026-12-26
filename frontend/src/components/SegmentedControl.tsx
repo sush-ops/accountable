@@ -19,7 +19,7 @@ export function SegmentedControl<T extends string>({
     <div
       style={{
         display: 'inline-flex',
-        background: 'rgba(7,59,76,0.06)',
+        background: 'var(--segmented-bg)',
         borderRadius: 'var(--radius-md)',
         padding: 3,
         gap: 2,
@@ -38,7 +38,7 @@ export function SegmentedControl<T extends string>({
             cursor: 'pointer',
             transition: 'all 0.15s',
             background: value === opt.value ? 'var(--color-surface)' : 'transparent',
-            color: value === opt.value ? 'var(--color-ink)' : 'rgba(7,59,76,0.6)',
+            color: value === opt.value ? 'var(--color-ink)' : 'var(--segmented-inactive-color)',
             boxShadow: value === opt.value ? 'var(--shadow-card)' : 'none',
           }}
         >
@@ -47,8 +47,9 @@ export function SegmentedControl<T extends string>({
             <span
               style={{
                 marginLeft: 6,
-                background: value === opt.value ? 'var(--color-primary)' : 'rgba(7,59,76,0.12)',
-                color: value === opt.value ? 'var(--color-ink)' : 'rgba(7,59,76,0.6)',
+                background:
+                  value === opt.value ? 'var(--color-primary)' : 'var(--segmented-inactive-badge)',
+                color: value === opt.value ? 'var(--color-ink)' : 'var(--segmented-inactive-color)',
                 borderRadius: 99,
                 padding: '1px 6px',
                 fontSize: 11,

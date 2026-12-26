@@ -8,9 +8,9 @@ const STATUS_LABEL: Record<ContactStatus, string> = {
 }
 
 const STATUS_COLORS: Record<ContactStatus, { bg: string; color: string }> = {
-  lead: { bg: 'rgba(7,59,76,0.08)', color: 'rgba(7,59,76,0.7)' },
-  qualified: { bg: 'rgba(39,174,96,0.12)', color: '#1e8449' },
-  customer: { bg: 'rgba(22,124,101,0.12)', color: 'var(--color-primary-dark)' },
+  lead: { bg: 'var(--status-lead-bg)', color: 'var(--status-lead-color)' },
+  qualified: { bg: 'var(--status-qualified-bg)', color: 'var(--status-qualified-color)' },
+  customer: { bg: 'var(--status-customer-bg)', color: 'var(--status-customer-color)' },
 }
 
 export function StatusPill({ status }: { status: ContactStatus }) {

@@ -33,11 +33,11 @@ export function Button({
     ghost: {
       background: 'transparent',
       color: 'var(--color-ink)',
-      border: '1px solid rgba(7,59,76,0.2)',
+      border: '1px solid var(--input-border)',
     },
     icon: {
       background: 'transparent',
-      color: 'rgba(7,59,76,0.5)',
+      color: 'var(--icon-color)',
       padding: '6px',
       borderRadius: 'var(--radius-sm)',
     },

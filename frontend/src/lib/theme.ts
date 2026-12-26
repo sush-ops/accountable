@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, type Dispatch, type SetStateAction } from 'react'
 
 type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'theme'
+const listeners = new Set<Dispatch<SetStateAction<Theme>>>()
 
 function readStored(): Theme {
   try {
@@ -16,12 +17,29 @@ export function useTheme() {
   const [theme, setTheme] = useState<Theme>(readStored)
 
   useEffect(() => {
+    listeners.add(setTheme)
+    return () => {
+      listeners.delete(setTheme)
+    }
+  }, [])
+
+  useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem(STORAGE_KEY, theme)
+    try {
+      localStorage.setItem(STORAGE_KEY, theme)
+    } catch {
+      // localStorage unavailable (e.g. test environments)
+    }
   }, [theme])
 
   const toggleTheme = useCallback(() => {
-    setTheme((t) => (t === 'light' ? 'dark' : 'light'))
+    setTheme((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light'
+      listeners.forEach((fn) => {
+        if (fn !== setTheme) fn(next)
+      })
+      return next
+    })
   }, [])
 
   return { theme, toggleTheme }

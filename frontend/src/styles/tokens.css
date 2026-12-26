@@ -61,26 +61,104 @@
   --radius-xl: 16px;
   --radius-full: 9999px;
 
+  /* Activity badge backgrounds */
+  --badge-call-bg: #e5f3fa;
+  --badge-email-bg: #eaf9f4;
+  --badge-stage-bg: #fef7e5;
+
+  /* Activity badge text */
+  --badge-call-color: #0d6e8e;
+  --badge-email-color: #04a07a;
+  --badge-stage-color: #9b6a00;
+
+  /* Follow-up row backgrounds */
+  --followup-overdue-bg: #fff0f3;
+  --followup-upcoming-bg: #f0fbf8;
+
+  /* Muted text levels */
+  --color-ink-muted: rgba(7, 59, 76, 0.5);
+  --color-ink-faint: rgba(7, 59, 76, 0.35);
+
+  /* Segmented control */
+  --segmented-bg: rgba(7, 59, 76, 0.06);
+  --segmented-inactive-color: rgba(7, 59, 76, 0.6);
+  --segmented-inactive-badge: rgba(7, 59, 76, 0.12);
+
+  /* Status pills */
+  --status-lead-bg: rgba(7, 59, 76, 0.08);
+  --status-lead-color: rgba(7, 59, 76, 0.7);
+  --status-qualified-bg: rgba(39, 174, 96, 0.12);
+  --status-qualified-color: #1e8449;
+  --status-customer-bg: rgba(22, 124, 101, 0.12);
+  --status-customer-color: var(--color-primary-dark);
+
+  /* UI utility */
+  --color-border: rgba(7, 59, 76, 0.1);
+  --color-border-subtle: rgba(7, 59, 76, 0.06);
+  --color-backdrop: rgba(7, 59, 76, 0.4);
+  --input-border: rgba(7, 59, 76, 0.15);
+  --icon-color: rgba(7, 59, 76, 0.5);
+
   /* Shadows */
   --shadow-card: 0 1px 4px rgba(7, 59, 76, 0.08);
   --shadow-modal: 0 8px 32px rgba(7, 59, 76, 0.16);
 }
 
 [data-theme='dark'] {
-  --color-ink: #e0eef2;
-  --color-mist: #1a4a5e;
-  --color-bg: #04232e;
-  --color-surface: #073b4c;
+  /* Core palette — dark charcoal, not ocean blue */
+  --color-ink: #dee6ed;
+  --color-mist: #2a3447;
+  --color-bg: #0d1117;
+  --color-surface: #161c27;
+  --color-primary-dark: #06d6a0;
 
   /* Stage tint backgrounds */
-  --stage-new-bg: rgba(17, 138, 178, 0.18);
-  --stage-qualified-bg: rgba(6, 214, 160, 0.14);
-  --stage-proposal-bg: rgba(255, 193, 69, 0.14);
-  --stage-negotiation-bg: rgba(247, 140, 107, 0.14);
-  --stage-won-bg: rgba(4, 160, 122, 0.14);
-  --stage-lost-bg: rgba(154, 173, 180, 0.12);
+  --stage-new-bg: rgba(17, 138, 178, 0.22);
+  --stage-qualified-bg: rgba(6, 214, 160, 0.18);
+  --stage-proposal-bg: rgba(255, 193, 69, 0.18);
+  --stage-negotiation-bg: rgba(247, 140, 107, 0.18);
+  --stage-won-bg: rgba(4, 160, 122, 0.18);
+  --stage-lost-bg: rgba(154, 173, 180, 0.15);
 
-  /* Shadows */
-  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.3);
-  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.5);
+  /* Activity badge backgrounds */
+  --badge-call-bg: rgba(17, 138, 178, 0.25);
+  --badge-email-bg: rgba(4, 160, 122, 0.25);
+  --badge-stage-bg: rgba(255, 193, 69, 0.2);
+
+  /* Activity badge text */
+  --badge-call-color: #60c4e0;
+  --badge-email-color: #06d6a0;
+  --badge-stage-color: #ffc145;
+
+  /* Follow-up row backgrounds */
+  --followup-overdue-bg: rgba(239, 71, 111, 0.16);
+  --followup-upcoming-bg: rgba(6, 214, 160, 0.14);
+
+  /* Muted text levels */
+  --color-ink-muted: rgba(222, 230, 237, 0.5);
+  --color-ink-faint: rgba(222, 230, 237, 0.35);
+
+  /* Segmented control */
+  --segmented-bg: rgba(255, 255, 255, 0.07);
+  --segmented-inactive-color: rgba(222, 230, 237, 0.55);
+  --segmented-inactive-badge: rgba(255, 255, 255, 0.1);
+
+  /* Status pills */
+  --status-lead-bg: rgba(222, 230, 237, 0.1);
+  --status-lead-color: #96b4c0;
+  --status-qualified-bg: rgba(6, 214, 160, 0.16);
+  --status-qualified-color: #06d6a0;
+  --status-customer-bg: rgba(6, 214, 160, 0.22);
+  --status-customer-color: #06d6a0;
+
+  /* UI utility */
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-backdrop: rgba(0, 0, 0, 0.78);
+  --input-border: rgba(255, 255, 255, 0.14);
+  --icon-color: rgba(222, 230, 237, 0.5);
+
+  /* Shadows — ring defines card edge against dark background */
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-modal: 0 8px 40px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
