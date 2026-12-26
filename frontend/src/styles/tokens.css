@@ -102,14 +102,18 @@
   /* Shadows */
   --shadow-card: 0 1px 4px rgba(7, 59, 76, 0.08);
   --shadow-modal: 0 8px 32px rgba(7, 59, 76, 0.16);
+
+  /* Chart */
+  --chart-grid: rgba(7, 59, 76, 0.06);
+  --chart-tick: rgba(7, 59, 76, 0.4);
 }
 
 [data-theme='dark'] {
-  /* Core palette — dark charcoal, not ocean blue */
-  --color-ink: #dee6ed;
+  /* Core palette — matches spec §6.2 */
+  --color-ink: #cdd8db;
   --color-mist: #2a3447;
-  --color-bg: #0d1117;
-  --color-surface: #161c27;
+  --color-bg: #04232e;
+  --color-surface: #073b4c;
   --color-primary-dark: #06d6a0;
 
   /* Stage tint backgrounds */
@@ -135,16 +139,16 @@
   --followup-upcoming-bg: rgba(6, 214, 160, 0.14);
 
   /* Muted text levels */
-  --color-ink-muted: rgba(222, 230, 237, 0.5);
-  --color-ink-faint: rgba(222, 230, 237, 0.35);
+  --color-ink-muted: rgba(205, 216, 219, 0.5);
+  --color-ink-faint: rgba(205, 216, 219, 0.35);
 
   /* Segmented control */
   --segmented-bg: rgba(255, 255, 255, 0.07);
-  --segmented-inactive-color: rgba(222, 230, 237, 0.55);
+  --segmented-inactive-color: rgba(205, 216, 219, 0.55);
   --segmented-inactive-badge: rgba(255, 255, 255, 0.1);
 
   /* Status pills */
-  --status-lead-bg: rgba(222, 230, 237, 0.1);
+  --status-lead-bg: rgba(205, 216, 219, 0.1);
   --status-lead-color: #96b4c0;
   --status-qualified-bg: rgba(6, 214, 160, 0.16);
   --status-qualified-color: #06d6a0;
@@ -156,9 +160,13 @@
   --color-border-subtle: rgba(255, 255, 255, 0.06);
   --color-backdrop: rgba(0, 0, 0, 0.78);
   --input-border: rgba(255, 255, 255, 0.14);
-  --icon-color: rgba(222, 230, 237, 0.5);
+  --icon-color: rgba(205, 216, 219, 0.5);
 
   /* Shadows — ring defines card edge against dark background */
   --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
   --shadow-modal: 0 8px 40px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.1);
+
+  /* Chart */
+  --chart-grid: rgba(205, 216, 219, 0.08);
+  --chart-tick: rgba(205, 216, 219, 0.4);
 }

@@ -1,4 +1,11 @@
-import { useState, useEffect, useCallback, type Dispatch, type SetStateAction } from 'react'
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useCallback,
+  type Dispatch,
+  type SetStateAction,
+} from 'react'
 
 type Theme = 'light' | 'dark'
 
@@ -23,7 +30,7 @@ export function useTheme() {
     }
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     try {
       localStorage.setItem(STORAGE_KEY, theme)

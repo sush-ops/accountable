@@ -59,3 +59,12 @@ textarea,
 select {
   font-family: inherit;
 }
+
+/* Chart tokens — CSS cascade overrides Recharts SVG presentation attributes */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--chart-grid);
+}
+.recharts-cartesian-axis-tick-value {
+  fill: var(--chart-tick);
+}

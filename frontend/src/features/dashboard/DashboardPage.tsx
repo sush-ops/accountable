@@ -19,7 +19,6 @@ import {
   TrendingDown,
 } from 'lucide-react'
 import { useDashboard, useMarkDone } from './api'
-import { useTheme } from '@/lib/theme'
 import type { ActivityItem, FollowUpItem, PipelineStage } from './types'
 import { money, axisLabel, formatShortMonth, formatDate, formatDateTime } from '@/lib/format'
 import { Skeleton } from '@/components/Skeleton'
@@ -485,8 +484,7 @@ function FollowUpsPanel({
 export default function DashboardPage() {
   const { data, isLoading, isError } = useDashboard()
   const { mutate: markDone } = useMarkDone()
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
+  const gridStroke = 'rgba(7,59,76,.06)'
 
   if (isLoading) {
     return (
@@ -546,8 +544,7 @@ export default function DashboardPage() {
   const wonTrend = computeTrend(wonThisMonth, wonPrevMonth)
   const revTrend = computeTrend(revThisMonth, revPrevMonth)
 
-  const gridStroke = isDark ? 'rgba(224,238,242,.08)' : 'rgba(7,59,76,.06)'
-  const tickStyle = { fontSize: 10, fill: isDark ? 'rgba(224,238,242,.4)' : 'rgba(7,59,76,.4)' }
+  const tickStyle = { fontSize: 10 }
 
   return (
     <div>
